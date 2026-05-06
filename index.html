@@ -200,8 +200,7 @@
             <h2 class="heading-font text-xs font-bold tracking-wider text-gray-500 uppercase">পণ্যসমূহ</h2>
             <span id="pCount" class="text-xs text-gray-600">০ টি পণ্য</span>
         </div>
-        <div id="product-list" class="grid grid-cols-2 gap-4">
-            </div>
+        <div id="product-list" class="grid grid-cols-2 gap-4"></div>
     </main>
 
     <nav class="bottom-nav">
@@ -304,46 +303,51 @@
             setTimeout(() => { toast.className = ""; }, 3000);
         }
 
-        // ব্যানার ইনস্ট্যান্ট আপলোড (Object URL)
+        // ব্যানার স্থায়ীভাবে সেভ করার জন্য FileReader ব্যবহার করা হয়েছে
         function uploadBanner() {
             const file = document.getElementById('bannerFile').files[0];
             if(!file) return alert("ফাইল সিলেক্ট করুন");
             
-            const isVideo = file.type.startsWith('video');
-            const url = URL.createObjectURL(file); // তাৎক্ষণিক লোড করার জন্য মেমোরি লিঙ্ক তৈরি করা হয়েছে
-            
-            banners.push({ type: isVideo ? 'video' : 'image', url: url });
-            localStorage.setItem('myshop_banners', JSON.stringify(banners));
-            renderAll(); 
-            renderAdminView();
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const isVideo = file.type.startsWith('video');
+                banners.push({ type: isVideo ? 'video' : 'image', url: e.target.result });
+                localStorage.setItem('myshop_banners', JSON.stringify(banners));
+                renderAll(); 
+                renderAdminView();
+                showToast("ব্যানার সফলভাবে সেভ করা হয়েছে!");
+            };
+            reader.readAsDataURL(file);
             document.getElementById('bannerFile').value = "";
-            showToast("ব্যানার সফলভাবে সেভ করা হয়েছে!");
         }
 
-        // প্রোডাক্ট ইনস্ট্যান্ট আপলোড (Object URL)
+        // প্রোডাক্ট স্থায়ীভাবে সেভ করার জন্য FileReader ব্যবহার করা হয়েছে
         function saveProduct() {
             const name = document.getElementById('pName').value;
             const price = document.getElementById('pPrice').value;
             const file = document.getElementById('pImage').files[0];
             if(!name || !price || !file) return alert("সব তথ্য পূরণ করুন!");
 
-            const isVideo = file.type.startsWith('video');
-            const url = URL.createObjectURL(file); // তাৎক্ষণিক লোড করার জন্য মেমোরি লিঙ্ক তৈরি করা হয়েছে
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const isVideo = file.type.startsWith('video');
+                products.push({ 
+                    id: Date.now(), 
+                    name, 
+                    price, 
+                    type: isVideo ? 'video' : 'image', 
+                    img: e.target.result 
+                });
+                localStorage.setItem('myshop_products', JSON.stringify(products));
+                renderAll(); 
+                renderAdminView();
+                showToast("পণ্য সফলভাবে সেভ করা হয়েছে!");
+            };
+            reader.readAsDataURL(file);
             
-            products.push({ 
-                id: Date.now(), 
-                name, 
-                price, 
-                type: isVideo ? 'video' : 'image', 
-                img: url 
-            });
-            localStorage.setItem('myshop_products', JSON.stringify(products));
-            renderAll(); 
-            renderAdminView();
             document.getElementById('pName').value = ""; 
             document.getElementById('pPrice').value = "";
             document.getElementById('pImage').value = "";
-            showToast("পণ্য সফলভাবে সেভ করা হয়েছে!");
         }
 
         let selectedProduct = null;
@@ -514,17 +518,22 @@
         }
 
         let sIndex = 0;
+        let slideInterval = null; // স্লাইডারের ইন্টারভ্যাল ঠিক করার জন্য পরিবর্তন
         function startSlider() {
+            if (slideInterval) clearInterval(slideInterval);
             const slides = document.querySelectorAll('.slide');
             if(slides.length < 2) return;
-            setInterval(() => {
+            
+            slideInterval = setInterval(() => {
                 slides[sIndex].classList.remove('active');
                 sIndex = (sIndex + 1) % slides.length;
                 slides[sIndex].classList.add('active');
             }, 4000);
         }
 
-        window.onload = renderAll;
+        window.onload = function() {
+            renderAll();
+        }
     </script>
 </body>
 </html>
