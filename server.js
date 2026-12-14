@@ -67,7 +67,7 @@ async function saveMedia(dataUrl) {
   const match = /^data:(image\/(?:jpeg|png|gif|webp|avif)|video\/(?:mp4|webm|ogg|quicktime));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl || '');
   if (!match) throw Object.assign(new Error('Only JPG, PNG, GIF, WebP, AVIF, MP4, WebM, OGG and MOV files are supported.'), { status: 400 });
   const bytes = Buffer.from(match[2], 'base64');
-  if (!bytes.length || bytes.length > 12 * 1024 * 1024) throw Object.assign(new Error('ছবির/ভিডিওর সর্বোচ্চ সাইজ ১২ MB।'), { status: 413 });
+  if (!bytes.length || bytes.length > 3 * 1024 * 1024) throw Object.assign(new Error('ছবির/ভিডিওর সর্বোচ্চ সাইজ ৩ MB।'), { status: 413 });
   const ext = ({ 'image/jpeg': '.jpg', 'image/png': '.png', 'image/gif': '.gif', 'image/webp': '.webp', 'image/avif': '.avif', 'video/mp4': '.mp4', 'video/webm': '.webm', 'video/ogg': '.ogv', 'video/quicktime': '.mov' })[match[1]];
   const filename = `${crypto.randomUUID()}${ext}`;
   await fs.writeFile(path.join(UPLOAD_DIR, filename), bytes, { flag: 'wx' });
