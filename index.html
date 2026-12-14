@@ -243,7 +243,7 @@
             <div class="mb-8 bg-[#0f172a] p-5 rounded-3xl border border-white/5">
                 <p class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-3">স্লাইডার ব্যানার (ছবি/ভিডিও)</p>
                 <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" class="text-xs text-gray-500 block w-full mb-3 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-600/10 file:text-cyan-400 hover:file:bg-cyan-500/20">
-                <p class="text-[10px] text-gray-600 mb-3">সমর্থিত ছবি/ভিডিও · সর্বোচ্চ ১২ MB · সার্ভারে স্থায়ীভাবে সংরক্ষিত</p>
+                <p class="text-[10px] text-gray-600 mb-3">সমর্থিত ছবি/ভিডিও · সর্বোচ্চ ৩ MB · সার্ভারে স্থায়ীভাবে সংরক্ষিত</p>
                 <button onclick="uploadBanner()" class="w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-3 rounded-2xl text-xs font-bold hover:opacity-90 transition">ব্যানার যুক্ত করুন</button>
                 <div id="admin-banner-list" class="mt-4 space-y-2"></div>
             </div>
@@ -259,7 +259,7 @@
                     <option value="office">অফিস</option>
                 </select>
                 <input type="file" id="pImage" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" class="text-xs text-gray-500 block w-full mb-4 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-600/10 file:text-emerald-400 hover:file:bg-emerald-500/20">
-                <p class="text-[10px] text-gray-600 mb-3">সমর্থিত ছবি/ভিডিও · সর্বোচ্চ ১২ MB · সার্ভারে স্থায়ীভাবে সংরক্ষিত</p>
+                <p class="text-[10px] text-gray-600 mb-3">সমর্থিত ছবি/ভিডিও · সর্বোচ্চ ৩ MB · সার্ভারে স্থায়ীভাবে সংরক্ষিত</p>
                 <button onclick="saveProduct()" class="w-full bg-gradient-to-r from-emerald-600 to-green-600 text-white py-3.5 rounded-2xl text-sm font-bold hover:opacity-90 transition">পণ্য সেভ করুন</button>
             </div>
             
@@ -337,7 +337,7 @@
         }
         function validateMedia(file) {
             if (!file) throw new Error('একটি ছবি বা ভিডিও সিলেক্ট করুন।');
-            if (file.size > 12 * 1024 * 1024) throw new Error('ফাইলের সর্বোচ্চ সাইজ ১২ MB।');
+            if (file.size > 3 * 1024 * 1024) throw new Error('ফাইলের সর্বোচ্চ সাইজ ৩ MB।');
             if (!/^(image\/(jpeg|png|gif|webp|avif)|video\/(mp4|webm|ogg|quicktime))$/.test(file.type)) throw new Error('এই ফাইল ফরম্যাট সমর্থিত নয়।');
         }
         async function uploadBanner() {
