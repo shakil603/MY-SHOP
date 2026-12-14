@@ -138,7 +138,7 @@
         }
     </style>
 </head>
-<body class="antialiased">
+<body id="top" class="antialiased">
 
     <header class="bg-[#050811]/90 backdrop-blur-md p-4 flex justify-between items-center sticky top-0 z-50 border-b border-white/5">
         <div class="flex items-center gap-3">
@@ -148,11 +148,7 @@
             <h1 class="heading-font text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">MY SHOP</h1>
         </div>
         <div class="flex items-center gap-5">
-            <i class="fas fa-search text-gray-500 hover:text-cyan-500 cursor-pointer transition" onclick="document.getElementById('searchInput').focus()"></i>
-            <div class="relative">
-                <i class="fas fa-shopping-bag text-gray-400 text-lg"></i>
-                <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-cyan-500 text-black text-[9px] font-extrabold h-4 w-4 flex items-center justify-center rounded-full shadow-md">0</span>
-            </div>
+            <button aria-label="পণ্য খুঁজুন" onclick="document.getElementById('searchInput').focus()" class="text-gray-400 hover:text-cyan-500"><i class="fas fa-search text-lg"></i></button>
         </div>
     </header>
 
@@ -169,34 +165,34 @@
         <div class="flex justify-between items-center mb-4 px-1">
             <h2 class="heading-font text-xs font-bold tracking-wider text-gray-500 uppercase">ক্যাটাগরি</h2>
         </div>
-        <div class="grid grid-cols-4 gap-3 mb-10">
-            <div class="text-center group cursor-pointer">
+        <div id="categories" class="grid grid-cols-4 gap-3 mb-10">
+            <button type="button" data-category="stationery" onclick="filterCategory('stationery', this)" class="text-center group cursor-pointer">
                 <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-cyan-600/20 group-hover:border-cyan-500/30 transition duration-300">
                     <i class="fas fa-pen text-cyan-500 text-lg group-hover:text-cyan-400"></i>
                 </div>
                 <p class="text-[10px] font-medium text-gray-500">স্টেশনারি</p>
-            </div>
-            <div class="text-center group cursor-pointer">
+            </button>
+            <button type="button" data-category="sports" onclick="filterCategory('sports', this)" class="text-center group cursor-pointer">
                 <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-blue-600/20 group-hover:border-blue-500/30 transition duration-300">
                     <i class="fas fa-football-ball text-blue-400 text-lg group-hover:text-blue-300"></i>
                 </div>
                 <p class="text-[10px] font-medium text-gray-500">স্পোর্টস</p>
-            </div>
-            <div class="text-center group cursor-pointer">
+            </button>
+            <button type="button" data-category="office" onclick="filterCategory('office', this)" class="text-center group cursor-pointer">
                 <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-green-600/20 group-hover:border-green-500/30 transition duration-300">
                     <i class="fas fa-laptop text-emerald-400 text-lg group-hover:text-emerald-300"></i>
                 </div>
                 <p class="text-[10px] font-medium text-gray-500">অফিস</p>
-            </div>
-            <div class="text-center group cursor-pointer">
+            </button>
+            <button type="button" data-category="other" onclick="filterCategory('other', this)" class="text-center group cursor-pointer">
                 <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-purple-600/20 group-hover:border-purple-500/30 transition duration-300">
                     <i class="fas fa-vr-cardboard text-purple-400 text-lg group-hover:text-purple-300"></i>
                 </div>
                 <p class="text-[10px] font-medium text-gray-500">অন্যান্য</p>
-            </div>
+            </button>
         </div>
 
-        <div class="flex justify-between items-center mb-6 px-1">
+        <div id="products" class="flex justify-between items-center mb-6 px-1">
             <h2 class="heading-font text-xs font-bold tracking-wider text-gray-500 uppercase">পণ্যসমূহ</h2>
             <span id="pCount" class="text-xs text-gray-600">০ টি পণ্য</span>
         </div>
@@ -204,14 +200,14 @@
     </main>
 
     <nav class="bottom-nav">
-        <a href="#" class="nav-item active">
+        <a href="#top" class="nav-item active">
             <i class="fas fa-home"></i><span>নীড়পাতা</span>
         </a>
-        <a href="#" class="nav-item">
-            <i class="fas fa-th-large"></i><span>মেনু</span>
+        <a href="#categories" class="nav-item">
+            <i class="fas fa-th-large"></i><span>ক্যাটাগরি</span>
         </a>
-        <a href="javascript:void(0)" onclick="openOrderMessageList()" class="nav-item">
-            <i class="fas fa-envelope-open-text"></i><span>মেসেজ</span>
+        <a href="#products" class="nav-item">
+            <i class="fas fa-box-open"></i><span>পণ্য</span>
         </a>
         <a href="javascript:void(0)" onclick="checkAdmin()" class="nav-item">
             <i class="fas fa-user-shield"></i><span>অ্যাডমিন</span>
@@ -246,7 +242,8 @@
 
             <div class="mb-8 bg-[#0f172a] p-5 rounded-3xl border border-white/5">
                 <p class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-3">স্লাইডার ব্যানার (ছবি/ভিডিও)</p>
-                <input type="file" id="bannerFile" accept="image/*,video/*" class="text-xs text-gray-500 block w-full mb-3 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-600/10 file:text-cyan-400 hover:file:bg-cyan-500/20">
+                <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" class="text-xs text-gray-500 block w-full mb-3 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-600/10 file:text-cyan-400 hover:file:bg-cyan-500/20">
+                <p class="text-[10px] text-gray-600 mb-3">সমর্থিত ছবি/ভিডিও · সর্বোচ্চ ১২ MB · সার্ভারে স্থায়ীভাবে সংরক্ষিত</p>
                 <button onclick="uploadBanner()" class="w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-3 rounded-2xl text-xs font-bold hover:opacity-90 transition">ব্যানার যুক্ত করুন</button>
                 <div id="admin-banner-list" class="mt-4 space-y-2"></div>
             </div>
@@ -255,7 +252,14 @@
                 <p class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-3">নতুন পণ্য (ছবি/ভিডিও)</p>
                 <input type="text" id="pName" placeholder="পণ্যের নাম" class="w-full bg-[#050811] border border-white/5 p-3 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-white">
                 <input type="number" id="pPrice" placeholder="দাম (টাকা)" class="w-full bg-[#050811] border border-white/5 p-3 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-white">
-                <input type="file" id="pImage" accept="image/*,video/*" class="text-xs text-gray-500 block w-full mb-4 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-600/10 file:text-emerald-400 hover:file:bg-emerald-500/20">
+                <select id="pCategory" class="w-full bg-[#050811] border border-white/5 p-3 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-gray-300">
+                    <option value="other">ক্যাটাগরি বাছাই করুন: অন্যান্য</option>
+                    <option value="stationery">স্টেশনারি</option>
+                    <option value="sports">স্পোর্টস</option>
+                    <option value="office">অফিস</option>
+                </select>
+                <input type="file" id="pImage" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" class="text-xs text-gray-500 block w-full mb-4 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-600/10 file:text-emerald-400 hover:file:bg-emerald-500/20">
+                <p class="text-[10px] text-gray-600 mb-3">সমর্থিত ছবি/ভিডিও · সর্বোচ্চ ১২ MB · সার্ভারে স্থায়ীভাবে সংরক্ষিত</p>
                 <button onclick="saveProduct()" class="w-full bg-gradient-to-r from-emerald-600 to-green-600 text-white py-3.5 rounded-2xl text-sm font-bold hover:opacity-90 transition">পণ্য সেভ করুন</button>
             </div>
             
@@ -267,273 +271,203 @@
         </div>
     </div>
 
-    <div id="message-list-modal" class="fixed inset-0 bg-black/80 z-[2000] hidden items-center justify-center p-4 backdrop-blur-lg">
-        <div class="bg-[#0f172a] border border-white/5 w-full max-w-md rounded-[2.5rem] p-8 shadow-2xl overflow-y-auto max-h-[80vh]">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="heading-font text-lg font-extrabold text-cyan-500">গ্রাহকের মেসেজ সমূহ</h3>
-                <button onclick="closeOrderMessageList()" class="text-2xl text-gray-500 hover:text-white transition">&times;</button>
-            </div>
-            <div id="user-message-view-list" class="space-y-3"></div>
-        </div>
-    </div>
 
     <script>
-        let products = JSON.parse(localStorage.getItem('myshop_products')) || [];
-        let banners = JSON.parse(localStorage.getItem('myshop_banners')) || [];
-        let messages = JSON.parse(localStorage.getItem('myshop_messages')) || [];
+        let products = [];
+        let banners = [];
+        let messages = [];
+        let adminToken = null;
+        let selectedProductId = null;
+        let activeCategory = null;
 
-        function checkAdmin() {
-            let enteredPass = prompt("অ্যাডমিন পাসওয়ার্ড দিন:");
-            if(enteredPass === "S.h.a.k.i.l.") {
-                document.getElementById('admin-modal').style.display = 'flex';
-                renderAdminView();
-            } else {
-                alert("ভুল পাসওয়ার্ড!");
-            }
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
         }
-        
-        function closeAdmin() { 
-            document.getElementById('admin-modal').style.display = 'none'; 
+        async function api(path, options = {}) {
+            const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
+            if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
+            const response = await fetch(path, { ...options, headers });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+            return data;
         }
-
         function showToast(msg) {
             const toast = document.getElementById('toast');
             toast.innerText = msg;
-            toast.className = "show";
-            setTimeout(() => { toast.className = ""; }, 3000);
+            toast.className = 'show';
+            setTimeout(() => { toast.className = ''; }, 3000);
         }
-
-        // ব্যানার স্থায়ীভাবে সেভ করার জন্য FileReader ব্যবহার করা হয়েছে
-        function uploadBanner() {
-            const file = document.getElementById('bannerFile').files[0];
-            if(!file) return alert("ফাইল সিলেক্ট করুন");
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const isVideo = file.type.startsWith('video');
-                banners.push({ type: isVideo ? 'video' : 'image', url: e.target.result });
-                localStorage.setItem('myshop_banners', JSON.stringify(banners));
-                renderAll(); 
-                renderAdminView();
-                showToast("ব্যানার সফলভাবে সেভ করা হয়েছে!");
-            };
-            reader.readAsDataURL(file);
-            document.getElementById('bannerFile').value = "";
+        function reportError(error) {
+            console.error(error);
+            alert(error.message || 'সার্ভারের সাথে যোগাযোগ করা যায়নি।');
         }
-
-        // প্রোডাক্ট স্থায়ীভাবে সেভ করার জন্য FileReader ব্যবহার করা হয়েছে
-        function saveProduct() {
-            const name = document.getElementById('pName').value;
-            const price = document.getElementById('pPrice').value;
-            const file = document.getElementById('pImage').files[0];
-            if(!name || !price || !file) return alert("সব তথ্য পূরণ করুন!");
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const isVideo = file.type.startsWith('video');
-                products.push({ 
-                    id: Date.now(), 
-                    name, 
-                    price, 
-                    type: isVideo ? 'video' : 'image', 
-                    img: e.target.result 
-                });
-                localStorage.setItem('myshop_products', JSON.stringify(products));
-                renderAll(); 
-                renderAdminView();
-                showToast("পণ্য সফলভাবে সেভ করা হয়েছে!");
-            };
-            reader.readAsDataURL(file);
-            
-            document.getElementById('pName').value = ""; 
-            document.getElementById('pPrice').value = "";
-            document.getElementById('pImage').value = "";
+        async function loadStore() {
+            try {
+                const data = await api('/api/store');
+                products = data.products || [];
+                banners = data.banners || [];
+                renderAll();
+            } catch (error) {
+                document.getElementById('product-list').innerHTML = '<p class="col-span-2 text-center text-red-400 text-sm py-10">সার্ভার থেকে পণ্য লোড করা যায়নি। পেজটি রিফ্রেশ করুন।</p>';
+                reportError(error);
+            }
         }
-
-        let selectedProduct = null;
-        function openOrderModal(productName) {
-            selectedProduct = productName;
+        async function checkAdmin() {
+            const password = prompt('অ্যাডমিন পাসওয়ার্ড দিন:');
+            if (password === null) return;
+            try {
+                const result = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
+                adminToken = result.token;
+                document.getElementById('admin-modal').style.display = 'flex';
+                await renderAdminView();
+            } catch (error) { reportError(error); }
+        }
+        function closeAdmin() {
+            document.getElementById('admin-modal').style.display = 'none';
+            adminToken = null;
+            messages = [];
+        }
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('ফাইলটি পড়া যায়নি।'));
+                reader.readAsDataURL(file);
+            });
+        }
+        function validateMedia(file) {
+            if (!file) throw new Error('একটি ছবি বা ভিডিও সিলেক্ট করুন।');
+            if (file.size > 12 * 1024 * 1024) throw new Error('ফাইলের সর্বোচ্চ সাইজ ১২ MB।');
+            if (!/^(image\/(jpeg|png|gif|webp|avif)|video\/(mp4|webm|ogg|quicktime))$/.test(file.type)) throw new Error('এই ফাইল ফরম্যাট সমর্থিত নয়।');
+        }
+        async function uploadBanner() {
+            const input = document.getElementById('bannerFile');
+            const file = input.files[0];
+            try {
+                validateMedia(file);
+                const media = await readFileAsDataURL(file);
+                await api('/api/admin/banners', { method: 'POST', body: JSON.stringify({ media }) });
+                input.value = '';
+                await loadStore();
+                await renderAdminView();
+                showToast('ব্যানার সার্ভারে সেভ হয়েছে!');
+            } catch (error) { reportError(error); }
+        }
+        async function saveProduct() {
+            const nameInput = document.getElementById('pName');
+            const priceInput = document.getElementById('pPrice');
+            const fileInput = document.getElementById('pImage');
+            const name = nameInput.value.trim();
+            const price = priceInput.value.trim();
+            const category = document.getElementById('pCategory').value;
+            try {
+                if (!name || !price) throw new Error('পণ্যের নাম ও দাম লিখুন।');
+                validateMedia(fileInput.files[0]);
+                const media = await readFileAsDataURL(fileInput.files[0]);
+                await api('/api/admin/products', { method: 'POST', body: JSON.stringify({ name, price, category, media }) });
+                nameInput.value = '';
+                priceInput.value = '';
+                document.getElementById('pCategory').value = 'other';
+                fileInput.value = '';
+                await loadStore();
+                await renderAdminView();
+                showToast('পণ্য সার্ভারে সেভ হয়েছে!');
+            } catch (error) { reportError(error); }
+        }
+        function openOrderModal(productId) {
+            const product = products.find(item => item.id === productId);
+            if (!product) return;
+            selectedProductId = product.id;
             document.getElementById('order-modal').style.display = 'flex';
-            document.getElementById('modal-product-name').innerText = `পণ্য: ${productName}`;
+            document.getElementById('modal-product-name').innerText = `পণ্য: ${product.name}`;
         }
-        
         function closeOrderModal() {
             document.getElementById('order-modal').style.display = 'none';
+            selectedProductId = null;
         }
-
-        // মেসেজ পাঠানো
-        function sendOrderMessage() {
-            const name = document.getElementById('custName').value;
-            const phone = document.getElementById('custPhone').value;
-            const msg = document.getElementById('custMsg').value;
-            
-            if(!name || !phone || !selectedProduct) {
-                return alert("দয়া করে নাম এবং ফোন নম্বর লিখুন!");
-            }
-            
-            messages.push({
-                id: Date.now(),
-                product: selectedProduct,
-                name,
-                phone,
-                msg,
-                time: new Date().toLocaleString('bn-BD')
+        async function sendOrderMessage() {
+            const nameInput = document.getElementById('custName');
+            const phoneInput = document.getElementById('custPhone');
+            const msgInput = document.getElementById('custMsg');
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            if (!name || !phone || !selectedProductId) return alert('দয়া করে নাম এবং ফোন নম্বর লিখুন!');
+            try {
+                await api('/api/orders', { method: 'POST', body: JSON.stringify({ productId: selectedProductId, name, phone, message: msgInput.value.trim() }) });
+                nameInput.value = '';
+                phoneInput.value = '';
+                msgInput.value = '';
+                closeOrderModal();
+                showToast('আপনার অর্ডার/মেসেজ সার্ভারে জমা হয়েছে!');
+            } catch (error) { reportError(error); }
+        }
+        async function removeData(type, id) {
+            if (!confirm('আপনি কি এটি মুছে ফেলতে চান?')) return;
+            const endpoint = type === 'banner' ? 'banners' : type === 'product' ? 'products' : 'messages';
+            try {
+                await api(`/api/admin/${endpoint}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                await loadStore();
+                await renderAdminView();
+                showToast('সার্ভার থেকে মুছে ফেলা হয়েছে।');
+            } catch (error) { reportError(error); }
+        }
+        function filterCategory(category, button) {
+            activeCategory = activeCategory === category ? null : category;
+            document.querySelectorAll('#categories button').forEach(item => {
+                item.classList.toggle('opacity-50', Boolean(activeCategory && item !== button));
+                item.setAttribute('aria-pressed', String(item.dataset.category === activeCategory));
             });
-            
-            localStorage.setItem('myshop_messages', JSON.stringify(messages));
-            showToast("মেসেজ সফলভাবে পাঠানো হয়েছে!");
-            
-            document.getElementById('custName').value = "";
-            document.getElementById('custPhone').value = "";
-            document.getElementById('custMsg').value = "";
-            closeOrderModal();
+            searchNow();
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-
-        function openOrderMessageList() {
-            document.getElementById('message-list-modal').style.display = 'flex';
-            renderUserMessages();
-        }
-
-        function closeOrderMessageList() {
-            document.getElementById('message-list-modal').style.display = 'none';
-        }
-
-        function renderUserMessages() {
-            const list = document.getElementById('user-message-view-list');
-            if (messages.length === 0) {
-                list.innerHTML = `<p class="text-xs text-gray-500 text-center py-6">কোনো মেসেজ নেই</p>`;
-                return;
-            }
-            list.innerHTML = messages.map(m => `
-                <div class="bg-[#050811] p-4 rounded-xl border border-white/5">
-                    <p class="text-xs font-bold text-cyan-500 mb-1">${m.product}</p>
-                    <p class="text-xs text-gray-400">নাম: ${m.name}</p>
-                    <p class="text-xs text-gray-400">ফোন: ${m.phone}</p>
-                    <p class="text-[10px] text-gray-500 mt-1">মেসেজ: ${m.msg || 'কোনো মেসেজ নেই'}</p>
-                    <span class="text-[9px] text-gray-600 block text-right mt-2">${m.time}</span>
-                </div>
-            `).join('');
-        }
-
-        // ডিলিট সিস্টেম
-        function removeData(type, indexOrId) {
-            if(confirm("আপনি কি এটি মুছে ফেলতে চান?")) {
-                if(type === 'banner') {
-                    banners.splice(indexOrId, 1);
-                    localStorage.setItem('myshop_banners', JSON.stringify(banners));
-                    showToast("ব্যানার ডিলিট করা হয়েছে!");
-                } else if(type === 'product') {
-                    products = products.filter(p => p.id !== indexOrId);
-                    localStorage.setItem('myshop_products', JSON.stringify(products));
-                    showToast("পণ্য ডিলিট করা হয়েছে!");
-                } else if(type === 'message') {
-                    messages = messages.filter(m => m.id !== indexOrId);
-                    localStorage.setItem('myshop_messages', JSON.stringify(messages));
-                    showToast("মেসেজ ডিলিট করা হয়েছে!");
-                }
-                renderAll(); 
-                renderAdminView();
-                renderUserMessages();
-            }
-        }
-
-        // সার্চ লজিক
         function searchNow() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = products.filter(p => p.name.toLowerCase().includes(query));
-            displayProducts(filtered);
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            displayProducts(products.filter(product => product.name.toLowerCase().includes(query) && (!activeCategory || (product.category || 'other') === activeCategory)));
         }
-
         function renderAll() {
             const slider = document.getElementById('slider');
-            if(banners.length === 0) {
-                slider.innerHTML = `<div class="slide active flex flex-col items-center justify-center text-gray-600 h-full w-full bg-[#080d19]"><i class="fas fa-images text-2xl mb-1"></i><span class="text-xs">ব্যানার আপলোড করুন</span></div>`;
+            if (banners.length === 0) {
+                slider.innerHTML = '<div class="slide active flex flex-col items-center justify-center text-gray-600 h-full w-full bg-[#080d19]"><i class="fas fa-images text-2xl mb-1"></i><span class="text-xs">ব্যানার আপলোড করুন</span></div>';
             } else {
-                slider.innerHTML = banners.map((item, i) => `
-                    <div class="slide ${i === 0 ? 'active' : ''}">
-                        ${item.type === 'video' 
-                            ? `<video src="${item.url}" controls></video>` 
-                            : `<img src="${item.url}">`}
-                    </div>
-                `).join('');
+                slider.innerHTML = banners.map((item, i) => `<div class="slide ${i === 0 ? 'active' : ''}">${item.type === 'video' ? `<video src="${escapeHTML(item.url)}" controls></video>` : `<img src="${escapeHTML(item.url)}" alt="স্টোর ব্যানার">`}</div>`).join('');
                 startSlider();
             }
-            displayProducts(products);
+            searchNow();
         }
-
         function displayProducts(data) {
             document.getElementById('pCount').innerText = `${data.length} টি পণ্য`;
             if (data.length === 0) {
-                document.getElementById('product-list').innerHTML = `
-                    <div class="col-span-2 text-center py-12 text-gray-600">
-                        <i class="fas fa-box-open text-3xl mb-2"></i>
-                        <p class="text-xs">কোনো পণ্য নেই</p>
-                    </div>`;
+                document.getElementById('product-list').innerHTML = '<div class="col-span-2 text-center py-12 text-gray-600"><i class="fas fa-box-open text-3xl mb-2"></i><p class="text-xs">কোনো পণ্য নেই</p></div>';
                 return;
             }
-            document.getElementById('product-list').innerHTML = data.map(p => `
+            document.getElementById('product-list').innerHTML = data.map(product => `
                 <div class="premium-card p-4">
-                    ${p.type === 'video' 
-                        ? `<video src="${p.img}" class="w-full h-32 object-contain mb-3" controls></video>` 
-                        : `<img src="${p.img}" class="w-full h-32 object-contain mb-3">`}
-                    <h3 class="text-[11px] font-bold text-gray-300 h-8 overflow-hidden leading-tight">${p.name}</h3>
-                    <p class="text-cyan-500 font-extrabold text-sm mt-2">৳ ${p.price}</p>
-                    <button onclick="openOrderModal('${p.name.replace(/'/g, "\\'")}')" class="mt-4 w-full block text-center py-2.5 bg-cyan-600/10 hover:bg-cyan-600 text-cyan-400 hover:text-white transition-all duration-300 rounded-xl text-[10px] font-bold border border-cyan-500/20">অর্ডার দিন / মেসেজ</button>
-                </div>
-            `).join('');
+                    ${product.type === 'video' ? `<video src="${escapeHTML(product.img)}" class="w-full h-32 object-contain mb-3" controls></video>` : `<img src="${escapeHTML(product.img)}" alt="${escapeHTML(product.name)}" class="w-full h-32 object-contain mb-3">`}
+                    <h3 class="text-[11px] font-bold text-gray-300 h-8 overflow-hidden leading-tight">${escapeHTML(product.name)}</h3>
+                    <p class="text-cyan-500 font-extrabold text-sm mt-2">৳ ${escapeHTML(product.price)}</p>
+                    <button onclick="openOrderModal('${escapeHTML(product.id)}')" class="mt-4 w-full block text-center py-2.5 bg-cyan-600/10 hover:bg-cyan-600 text-cyan-400 hover:text-white transition-all duration-300 rounded-xl text-[10px] font-bold border border-cyan-500/20">অর্ডার দিন / মেসেজ</button>
+                </div>`).join('');
         }
-
-        function renderAdminView() {
-            document.getElementById('admin-banner-list').innerHTML = banners.length === 0 
-                ? '<p class="text-[10px] text-gray-600">কোনো ব্যানার নেই</p>'
-                : banners.map((item, i) => `
-                <div class="flex justify-between items-center bg-[#050811] px-3 py-2 border border-white/5 rounded-xl">
-                    <span class="text-[10px] text-gray-400">ব্যানার #${i+1} (${item.type === 'video' ? 'ভিডিও' : 'ছবি'})</span>
-                    <button onclick="removeData('banner', ${i})" class="text-red-500 text-xs font-bold hover:text-red-400">মুছুন</button>
-                </div>
-            `).join('');
-
-            document.getElementById('admin-product-list').innerHTML = products.length === 0 
-                ? '<p class="text-[10px] text-gray-600">কোনো পণ্য নেই</p>'
-                : products.map(p => `
-                <div class="flex justify-between items-center bg-[#050811] px-3 py-2 border border-white/5 rounded-xl">
-                    <span class="text-[10px] text-gray-400 truncate w-32">${p.name}</span>
-                    <button onclick="removeData('product', ${p.id})" class="text-red-500 text-xs font-bold hover:text-red-400">মুছুন</button>
-                </div>
-            `).join('');
-
-            document.getElementById('admin-message-list').innerHTML = messages.length === 0 
-                ? '<p class="text-[10px] text-gray-600">কোনো মেসেজ আসেনি</p>'
-                : messages.map(m => `
-                <div class="bg-[#050811] p-3 border border-white/5 rounded-xl flex flex-col gap-1">
-                    <div class="flex justify-between items-start">
-                        <span class="text-[10px] font-bold text-cyan-500 truncate w-40">${m.product}</span>
-                        <button onclick="removeData('message', ${m.id})" class="text-red-500 text-[10px] font-bold">মুছুন</button>
-                    </div>
-                    <p class="text-xs text-gray-400">নাম: ${m.name} (${m.phone})</p>
-                    <p class="text-[10px] text-gray-500">মেসেজ: ${m.msg || 'ফাঁকা'}</p>
-                    <span class="text-[9px] text-gray-600 text-right">${m.time}</span>
-                </div>
-            `).join('');
+        async function renderAdminView() {
+            document.getElementById('admin-banner-list').innerHTML = banners.length === 0 ? '<p class="text-[10px] text-gray-600">কোনো ব্যানার নেই</p>' : banners.map((item, i) => `<div class="flex justify-between items-center bg-[#050811] px-3 py-2 border border-white/5 rounded-xl"><span class="text-[10px] text-gray-400">ব্যানার #${i + 1} (${item.type === 'video' ? 'ভিডিও' : 'ছবি'})</span><button onclick="removeData('banner','${escapeHTML(item.id)}')" class="text-red-500 text-xs font-bold">মুছুন</button></div>`).join('');
+            document.getElementById('admin-product-list').innerHTML = products.length === 0 ? '<p class="text-[10px] text-gray-600">কোনো পণ্য নেই</p>' : products.map(product => `<div class="flex justify-between items-center bg-[#050811] px-3 py-2 border border-white/5 rounded-xl"><span class="text-[10px] text-gray-400 truncate w-32">${escapeHTML(product.name)}</span><button onclick="removeData('product','${escapeHTML(product.id)}')" class="text-red-500 text-xs font-bold">মুছুন</button></div>`).join('');
+            const data = await api('/api/admin/messages');
+            messages = data.messages || [];
+            document.getElementById('admin-message-list').innerHTML = messages.length === 0 ? '<p class="text-[10px] text-gray-600">কোনো অর্ডার/মেসেজ আসেনি</p>' : messages.map(message => `<div class="bg-[#050811] p-3 border border-white/5 rounded-xl flex flex-col gap-1"><div class="flex justify-between items-start"><span class="text-[10px] font-bold text-cyan-500 truncate w-40">${escapeHTML(message.product)}</span><button onclick="removeData('message','${escapeHTML(message.id)}')" class="text-red-500 text-[10px] font-bold">মুছুন</button></div><p class="text-xs text-gray-400">নাম: ${escapeHTML(message.name)} (${escapeHTML(message.phone)})</p><p class="text-[10px] text-gray-500">মেসেজ: ${escapeHTML(message.msg || 'ফাঁকা')}</p><span class="text-[9px] text-gray-600 text-right">${escapeHTML(new Date(message.time).toLocaleString('bn-BD'))}</span></div>`).join('');
         }
-
-        let sIndex = 0;
-        let slideInterval = null; // স্লাইডারের ইন্টারভ্যাল ঠিক করার জন্য পরিবর্তন
+        let slideInterval = null;
         function startSlider() {
             if (slideInterval) clearInterval(slideInterval);
-            const slides = document.querySelectorAll('.slide');
-            if(slides.length < 2) return;
-            
+            const slides = document.querySelectorAll('#slider .slide');
+            if (slides.length < 2) return;
+            let index = 0;
             slideInterval = setInterval(() => {
-                slides[sIndex].classList.remove('active');
-                sIndex = (sIndex + 1) % slides.length;
-                slides[sIndex].classList.add('active');
+                slides[index].classList.remove('active');
+                index = (index + 1) % slides.length;
+                slides[index].classList.add('active');
             }, 4000);
         }
-
-        window.onload = function() {
-            renderAll();
-        }
+        window.addEventListener('DOMContentLoaded', loadStore);
     </script>
 </body>
 </html>
