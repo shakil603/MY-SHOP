@@ -1,3 +1,3 @@
 'use strict';
 
-module.exports = require('../../lib/vercel-api');
+module.exports = require('../../lib/vercel-proxy');
