@@ -1,4 +1,7 @@
-/data/store.json
-/data/store.json.*.tmp
+/data/*
+!/data/.gitkeep
 /uploads/*
 !/uploads/.gitkeep
+.env
+.env.*
+!.env.example
