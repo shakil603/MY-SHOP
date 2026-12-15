@@ -1,21 +1,18 @@
 # MY SHOP
 
-বাংলা storefront। Vercel serverless API থেকে Supabase Postgres-এ products/banners/orders এবং Supabase Storage-এ media persist হয়। Browser `localStorage` নয়—একই project-এর সব visitor shared data দেখে। Customer contact details শুধু server-side admin authentication-এর পরে পাওয়া যায়।
+A polished, responsive storefront for a considered collection of everyday essentials. The Vercel API stores products, collection imagery, and customer enquiries in Supabase Postgres and Supabase Storage. Customer contact details are available only through the authenticated store studio.
 
-## Backend setup
+## Supabase and Vercel
 
-Existing Supabase project ref: `uhlidtzonmpxbbqxmqbd` (`ap-south-1`). SQL migrations are in `supabase/migrations/` and should be applied in order:
+The connected Supabase project is `uhlidtzonmpxbbqxmqbd` in `ap-south-1`. SQL setup lives in `supabase/migrations/`:
 
-1. `0001_myshop_database.sql` creates the store row and atomic mutation RPC; applied to the connected project.
-2. `0002_myshop_storage.sql` creates the public `myshop-media` bucket with a 3 MB limit and explicit image/video MIME allowlist; applied to the connected project.
+- `0001_myshop_database.sql` creates the store row and atomic mutation function.
+- `0002_myshop_storage.sql` creates the public `myshop-media` bucket with a 3 MB limit and a defined image/video MIME allowlist.
 
-Set these **server-only** Vercel environment variables for Production and Preview:
+Both migrations have been applied to the connected project. Vercel has the required Production and Preview environment variables set as encrypted or sensitive values: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`, and `SESSION_SECRET`. Keep all secret values server-side.
 
-- `SUPABASE_URL` — project URL
-- `SUPABASE_SERVICE_ROLE_KEY` — secret service-role API key (never expose in browser code)
-- `ADMIN_PASSWORD` — admin login password
-- `SESSION_SECRET` — random HMAC signing secret
+`GET /api/health` checks both the Postgres store row and the Storage bucket. A healthy response includes `database: supabase-postgres` and `media: supabase-storage`.
 
-The four variables have been added as encrypted/sensitive Vercel variables for Production and Preview. `/api/health` checks both Postgres and the Storage bucket; a healthy response contains `database: supabase-postgres` and `media: supabase-storage`.
+## Store studio
 
-Media upload limit is 3 MB. Existing browser `localStorage` content is not automatically imported to the database.
+Open **Store admin** in the footer and sign in with the configured admin password. Add products, collection photos/videos, and review customer enquiries there. Media uploads are limited to 3 MB. Existing browser `localStorage` content is not automatically imported into Supabase.
