@@ -16,6 +16,6 @@ Set these **server-only** Vercel environment variables for Production and Previe
 - `ADMIN_PASSWORD` — admin login password
 - `SESSION_SECRET` — random HMAC signing secret
 
-The four variables have already been added as encrypted/sensitive Vercel variables. A Vercel Preview build is READY for the open PR; `/api/health` checks both Postgres and the Storage bucket and should return `database: supabase-postgres` and `media: supabase-storage` once invoked against the deployment. Merge/redeploy to publish it on the production alias.
+The four variables have been added as encrypted/sensitive Vercel variables for Production and Preview. `/api/health` checks both Postgres and the Storage bucket; a healthy response contains `database: supabase-postgres` and `media: supabase-storage`.
 
 Media upload limit is 3 MB. Existing browser `localStorage` content is not automatically imported to the database.
