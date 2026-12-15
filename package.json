@@ -2,11 +2,13 @@
   "name": "my-shop",
   "version": "1.0.0",
   "private": true,
-  "description": "MY SHOP storefront with Node.js and persistent SQLite storage",
+  "description": "MY SHOP storefront with Cloudflare D1 persistent storage",
   "scripts": {
-    "start": "node server.js"
+    "worker:dev": "wrangler dev --config cloudflare/wrangler.toml",
+    "worker:deploy": "wrangler deploy --config cloudflare/wrangler.toml",
+    "worker:migrate": "wrangler d1 migrations apply my-shop-db --remote --config cloudflare/wrangler.toml"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=20"
   }
 }

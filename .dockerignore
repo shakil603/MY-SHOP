@@ -1,8 +1,0 @@
-.git
-node_modules
-npm-debug.log
-.env
-.DS_Store
-data/*
-uploads/*
-!uploads/.gitkeep
