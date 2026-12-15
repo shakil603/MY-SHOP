@@ -1,45 +1,37 @@
 # MY SHOP
 
-বাংলা storefront। Public deployment-এ persistent save করার জন্য **Node.js 22 + SQLite** ব্যবহার করা হয়েছে—দুটিই ওপেন-সোর্স। SQLite database ও uploaded media Docker-এর persistent volumes-এ থাকে। Public customer পণ্য/ব্যানার দেখতে ও অর্ডার জমা দিতে পারে; customer contact details কেবল admin login-এ দেখা যায়।
+বাংলা storefront। Public deployment-এ shared, persistent data রাখার জন্য **Cloudflare Workers + D1 (SQLite) + R2** backend ব্যবহার করা হয়। Vercel শুধু frontend এবং একই-origin API proxy চালায়; browser storage-এ অর্ডার/পণ্য রাখা হয় না।
 
-## Live deployment architecture
+## Cloudflare backend সেটআপ
 
-Vercel serverless filesystem স্থায়ী নয়, তাই Vercel function-এর ভেতরে SQLite ফাইল রাখলে restart/deploy-এর পর data হারাতে পারে। এজন্য durable Node server আলাদা persistent-volume host-এ চালাতে হবে। Vercel frontend-এর `/api/*` functions ওই Node server-এ proxy করে। এই architecture-এর database পুরোপুরি self-hosted।
-
-### 1. Persistent Node server চালু করুন
-
-Docker ও Docker Compose-সহ একটি public VPS/container host নিন, যেখানে persistent Docker volumes রাখা হয়। Host-এ repo clone করে `cp .env.example .env` চালান, তারপর placeholder-গুলো নিজের production value দিয়ে বদলান:
-
-```dotenv
-ADMIN_PASSWORD=আপনার-দীর্ঘ-শক্তিশালী-অ্যাডমিন-পাসওয়ার্ড
-SESSION_SECRET=openssl-rand-base64-48-দিয়ে-তৈরি-গোপন-মান
-PUBLIC_BASE_URL=https://আপনার-backend-domain
-PORT=3000
-```
-
-`SESSION_SECRET` বানাতে `openssl rand -base64 48` চালান এবং output-টি `.env`-এ বসান। Secret কখনো source control-এ commit করবেন না। তারপর চালান:
+Cloudflare account-এ `wrangler` CLI দিয়ে একবার backend তৈরি করুন। (Arena-তে Cloudflare deployment connector নেই, তাই Cloudflare account-এ এই bootstrap command-গুলো চালাতে হবে।)
 
 ```sh
-docker compose up -d --build
+npx wrangler login
+npx wrangler d1 create my-shop-db
 ```
 
-Backend-এ `https://আপনার-backend-domain/api/health` খুললে `{"ok":true,"database":"sqlite"...}` আসা উচিত। `myshop-data` volume-এ SQLite database এবং `myshop-uploads` volume-এ ছবি/ভিডিও থাকবে। Container update/restart-এ volume রেখে দিতে হবে; `docker compose down -v` চালালে persisted data মুছে যাবে। HTTPS reverse proxy (যেমন Caddy বা Nginx) দিয়ে backend-কে public করুন এবং `PUBLIC_BASE_URL`-এ সেই HTTPS address দিন।
-
-Local development-এ Node 22.5+ দিয়ে চালানো যায়:
+`d1 create` থেকে পাওয়া database ID `cloudflare/wrangler.toml`-এর `database_id`-তে বসান। এরপর চালান:
 
 ```sh
-ADMIN_PASSWORD='local-password' SESSION_SECRET='local-development-secret' PORT=3000 npm start
+npx wrangler r2 bucket create my-shop-media
+npx wrangler d1 migrations apply my-shop-db --remote --config cloudflare/wrangler.toml
+npx wrangler secret put ADMIN_PASSWORD --config cloudflare/wrangler.toml
+npx wrangler secret put SESSION_SECRET --config cloudflare/wrangler.toml
+npx wrangler deploy --config cloudflare/wrangler.toml
 ```
 
-## 2. Vercel frontend-কে backend-এর সাথে যুক্ত করুন
+দুটি `secret put` command চালালে terminal prompt-এ নিজের শক্তিশালী admin password এবং `openssl rand -base64 48` দিয়ে তৈরি random session secret দিন। Secret source code বা chat-এ রাখবেন না। `wrangler deploy` শেষে পাওয়া `workers.dev` URL backend URL।
 
-Vercel Project → **Settings → Environment Variables**-এ `MYSHOP_BACKEND_URL` যোগ করুন—শুধু backend origin, path নয়; যেমন `https://api.example.com`. Production/Preview যে environment-এ চালাবেন, সেখানে যোগ করুন। Vercel-এ redeploy করুন।
+## Vercel frontend যুক্ত করুন
 
-Vercel-এর `/api/*` routes backend-এ proxy করবে; পণ্য, ব্যানার, মিডিয়া ও অর্ডারের সব data SQLite/filesystem persistent volume-এ থাকবে। `/api/health` দিয়েও backend health-check করতে পারবেন। `MYSHOP_BACKEND_URL` সেট না থাকলে API 503-তে স্পষ্ট setup error দেবে, আর backend অনুপলব্ধ হলে 502 দেবে।
+Vercel project-এর Environment Variables-এ `MYSHOP_BACKEND_URL` নামে ওই Worker URL (যেমন `https://my-shop-api.<account>.workers.dev`) যোগ করে production redeploy করুন। Vercel connector এখন যুক্ত থাকলে project-এর **Settings → Environment Variables** থেকেও সেটি যোগ করা যায়। Vercel-এর API functions request Worker-এ proxy করবে; Worker D1-এ records ও R2-তে media রাখবে। `/api/health`-এ `{ "ok": true, "database": "cloudflare-d1", "media": "r2" }` এলে সংযোগ ঠিক।
 
-## Data safety
+Worker code ও D1 migration এই repository-তে আছে: `cloudflare/worker.js`, `cloudflare/migrations/0001_initial.sql`। Upload limit ৩ MB। Product/banner media public URL-এ পরিবেশন হয়; গ্রাহকের নাম, ফোন ও অর্ডার শুধু admin-authenticated API-তে ফেরত আসে।
 
-- SQLite একক backend instance-এর জন্য; একই SQLite volume একাধিক app instance-এ share করবেন না।
-- Docker volumes-এর নিয়মিত backup নিন—database-এর পাশাপাশি `uploads`-ও backup করতে হবে।
-- Upload সর্বোচ্চ ৩ MB।
-- আগের browser `localStorage`-এর পুরোনো data আলাদা browser storage-এ ছিল; তা স্বয়ংক্রিয়ভাবে নতুন SQLite-এ আসে না।
+## গুরুত্বপূর্ণ
+
+- Vercel serverless filesystem স্থায়ী নয়; তাই D1/R2 ছাড়া শুধু Vercel-এ স্থায়ী shared storage সম্ভব নয়।
+- Vercel `MYSHOP_BACKEND_URL` না পেলে API setup নির্দেশনাসহ 503 দেবে; Worker URL ভুল বা unavailable হলে proxy 502 দেবে।
+- `wrangler d1 migrations apply` এবং `wrangler r2 bucket create` প্রতিটি নতুন Cloudflare account/environment-এ একবার করতে হবে।
+- আগের browser `localStorage`-এর data নতুন D1-এ স্বয়ংক্রিয়ভাবে আসবে না।
