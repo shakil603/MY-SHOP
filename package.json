@@ -2,12 +2,7 @@
   "name": "my-shop",
   "version": "1.0.0",
   "private": true,
-  "description": "MY SHOP storefront with Cloudflare D1 persistent storage",
-  "scripts": {
-    "worker:dev": "wrangler dev --config cloudflare/wrangler.toml",
-    "worker:deploy": "wrangler deploy --config cloudflare/wrangler.toml",
-    "worker:migrate": "wrangler d1 migrations apply my-shop-db --remote --config cloudflare/wrangler.toml"
-  },
+  "description": "MY SHOP storefront with Supabase Postgres and Storage persistence",
   "engines": {
     "node": ">=20"
   }
