@@ -1,37 +1,21 @@
 # MY SHOP
 
-বাংলা storefront। Public deployment-এ shared, persistent data রাখার জন্য **Cloudflare Workers + D1 (SQLite) + R2** backend ব্যবহার করা হয়। Vercel শুধু frontend এবং একই-origin API proxy চালায়; browser storage-এ অর্ডার/পণ্য রাখা হয় না।
+বাংলা storefront। Vercel serverless API থেকে Supabase Postgres-এ products/banners/orders এবং Supabase Storage-এ media persist হয়। Browser `localStorage` নয়—একই project-এর সব visitor shared data দেখে। Customer contact details শুধু server-side admin authentication-এর পরে পাওয়া যায়।
 
-## Cloudflare backend সেটআপ
+## Backend setup
 
-Cloudflare account-এ `wrangler` CLI দিয়ে একবার backend তৈরি করুন। (Arena-তে Cloudflare deployment connector নেই, তাই Cloudflare account-এ এই bootstrap command-গুলো চালাতে হবে।)
+Existing Supabase project ref: `uhlidtzonmpxbbqxmqbd` (`ap-south-1`). SQL migrations are in `supabase/migrations/` and should be applied in order:
 
-```sh
-npx wrangler login
-npx wrangler d1 create my-shop-db
-```
+1. `0001_myshop_database.sql` creates the store row and atomic mutation RPC. This migration has already been applied to the connected project.
+2. `0002_myshop_storage.sql` creates the public `myshop-media` bucket with a 3 MB limit and explicit image/video MIME allowlist. This remains pending until Supabase Storage finishes provisioning.
 
-`d1 create` থেকে পাওয়া database ID `cloudflare/wrangler.toml`-এর `database_id`-তে বসান। এরপর চালান:
+Set these **server-only** Vercel environment variables for Production and Preview:
 
-```sh
-npx wrangler r2 bucket create my-shop-media
-npx wrangler d1 migrations apply my-shop-db --remote --config cloudflare/wrangler.toml
-npx wrangler secret put ADMIN_PASSWORD --config cloudflare/wrangler.toml
-npx wrangler secret put SESSION_SECRET --config cloudflare/wrangler.toml
-npx wrangler deploy --config cloudflare/wrangler.toml
-```
+- `SUPABASE_URL` — project URL
+- `SUPABASE_SERVICE_ROLE_KEY` — secret service-role API key (never expose in browser code)
+- `ADMIN_PASSWORD` — admin login password
+- `SESSION_SECRET` — random HMAC signing secret
 
-দুটি `secret put` command চালালে terminal prompt-এ নিজের শক্তিশালী admin password এবং `openssl rand -base64 48` দিয়ে তৈরি random session secret দিন। Secret source code বা chat-এ রাখবেন না। `wrangler deploy` শেষে পাওয়া `workers.dev` URL backend URL।
+The four variables have already been added as encrypted/sensitive Vercel variables. Redeploy after the Supabase Storage migration is applied. `/api/health` should return `database: supabase-postgres` and `media: supabase-storage` before considering the live backend ready.
 
-## Vercel frontend যুক্ত করুন
-
-Vercel project-এর Environment Variables-এ `MYSHOP_BACKEND_URL` নামে ওই Worker URL (যেমন `https://my-shop-api.<account>.workers.dev`) যোগ করে production redeploy করুন। Vercel connector এখন যুক্ত থাকলে project-এর **Settings → Environment Variables** থেকেও সেটি যোগ করা যায়। Vercel-এর API functions request Worker-এ proxy করবে; Worker D1-এ records ও R2-তে media রাখবে। `/api/health`-এ `{ "ok": true, "database": "cloudflare-d1", "media": "r2" }` এলে সংযোগ ঠিক।
-
-Worker code ও D1 migration এই repository-তে আছে: `cloudflare/worker.js`, `cloudflare/migrations/0001_initial.sql`। Upload limit ৩ MB। Product/banner media public URL-এ পরিবেশন হয়; গ্রাহকের নাম, ফোন ও অর্ডার শুধু admin-authenticated API-তে ফেরত আসে।
-
-## গুরুত্বপূর্ণ
-
-- Vercel serverless filesystem স্থায়ী নয়; তাই D1/R2 ছাড়া শুধু Vercel-এ স্থায়ী shared storage সম্ভব নয়।
-- Vercel `MYSHOP_BACKEND_URL` না পেলে API setup নির্দেশনাসহ 503 দেবে; Worker URL ভুল বা unavailable হলে proxy 502 দেবে।
-- `wrangler d1 migrations apply` এবং `wrangler r2 bucket create` প্রতিটি নতুন Cloudflare account/environment-এ একবার করতে হবে।
-- আগের browser `localStorage`-এর data নতুন D1-এ স্বয়ংক্রিয়ভাবে আসবে না।
+Media upload limit is 3 MB. Existing browser `localStorage` content is not automatically imported to the database.
