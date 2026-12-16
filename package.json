@@ -5,5 +5,12 @@
   "description": "MY SHOP storefront with Supabase Postgres and Storage persistence",
   "engines": {
     "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build:css": "tailwindcss -c tailwind.config.js -i ./styles/tailwind.css -o ./tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

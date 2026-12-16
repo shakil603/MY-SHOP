@@ -13,7 +13,7 @@ create or replace function public.myshop_mutate(op text, payload jsonb)
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = pg_catalog, pg_temp
 as $$
 declare
   store_data jsonb;
@@ -40,29 +40,29 @@ begin
       select value into removed_item from jsonb_array_elements(store_data->'products') as entries(value)
       where value->>'id' = payload->>'id' limit 1;
       if removed_item is null then raise exception 'Record not found'; end if;
-      select coalesce(jsonb_agg(value), '[]'::jsonb) into changed_list
-      from jsonb_array_elements(store_data->'products') as entries(value) where value->>'id' <> payload->>'id';
+      select coalesce(jsonb_agg(value order by ord), '[]'::jsonb) into changed_list
+      from jsonb_array_elements(store_data->'products') with ordinality as entries(value, ord) where value->>'id' <> payload->>'id';
       store_data := jsonb_set(store_data, '{products}', changed_list, true);
     when 'delete_banner' then
       select value into removed_item from jsonb_array_elements(store_data->'banners') as entries(value)
       where value->>'id' = payload->>'id' limit 1;
       if removed_item is null then raise exception 'Record not found'; end if;
-      select coalesce(jsonb_agg(value), '[]'::jsonb) into changed_list
-      from jsonb_array_elements(store_data->'banners') as entries(value) where value->>'id' <> payload->>'id';
+      select coalesce(jsonb_agg(value order by ord), '[]'::jsonb) into changed_list
+      from jsonb_array_elements(store_data->'banners') with ordinality as entries(value, ord) where value->>'id' <> payload->>'id';
       store_data := jsonb_set(store_data, '{banners}', changed_list, true);
     when 'delete_message' then
       select value into removed_item from jsonb_array_elements(store_data->'messages') as entries(value)
       where value->>'id' = payload->>'id' limit 1;
       if removed_item is null then raise exception 'Record not found'; end if;
-      select coalesce(jsonb_agg(value), '[]'::jsonb) into changed_list
-      from jsonb_array_elements(store_data->'messages') as entries(value) where value->>'id' <> payload->>'id';
+      select coalesce(jsonb_agg(value order by ord), '[]'::jsonb) into changed_list
+      from jsonb_array_elements(store_data->'messages') with ordinality as entries(value, ord) where value->>'id' <> payload->>'id';
       store_data := jsonb_set(store_data, '{messages}', changed_list, true);
     else
       raise exception 'Unsupported store operation';
   end case;
 
   update public.myshop_store set data = store_data, updated_at = now() where key = 'main';
-  return jsonb_build_object('data', store_data, 'removed', removed_item);
+  return jsonb_build_object('removed', removed_item);
 end;
 $$;
 

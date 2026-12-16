@@ -1,756 +1,523 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ed">
-  <meta name="description" content="A considered collection of everyday essentials for better work, play, and living.">
-  <meta property="og:title" content="MY SHOP — Good things for every day">
-  <meta property="og:description" content="A considered collection for the way you work, move, and make the most of ordinary days.">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>MY SHOP — Good things for every day</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/images/editorial-hero.jpg" fetchpriority="high">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f4ed;
-      --paper-deep: #eae9df;
-      --ink: #1c2b21;
-      --muted: #727970;
-      --green: #153e2d;
-      --green-dark: #102f23;
-      --lime: #d6ee79;
-      --line: rgba(28, 43, 33, .14);
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-      --shadow: 0 24px 60px rgba(29, 43, 33, .10);
-      font-family: var(--sans);
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); }
-    button, input, textarea, select { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button { color: inherit; }
-    a { color: inherit; text-decoration: none; }
-    img, video { display: block; max-width: 100%; }
-    [hidden] { display: none !important; }
-    .wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 20px; height: 1px; background: currentColor; }
-    .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.055em; }
-    .announcement { min-height: 36px; display: grid; place-items: center; padding: 8px 20px; color: #eef2dc; background: var(--green-dark); text-align: center; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-    .announcement span { color: var(--lime); }
-    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(245,244,237,.9); border-bottom: 1px solid rgba(28,43,33,.08); backdrop-filter: blur(18px); }
-    .header-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; font-size: 15px; font-weight: 700; letter-spacing: .13em; }
-    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--lime); background: var(--green); border-radius: 50%; font-family: var(--serif); font-size: 17px; letter-spacing: -.08em; }
-    .main-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); color: #555e55; font-size: 12px; font-weight: 600; }
-    .main-nav a { transition: color .2s ease; }
-    .main-nav a:hover { color: #8a9c43; }
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-    .search-toggle, .menu-toggle { width: 42px; height: 42px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; transition: background .2s, border-color .2s; }
-    .search-toggle:hover, .menu-toggle:hover { background: white; border-color: rgba(28,43,33,.35); }
-    .menu-toggle { display: none; }
-    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; background: var(--green); color: white; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
-    .button:hover { transform: translateY(-2px); background: #24543b; box-shadow: 0 10px 24px rgba(21,62,45,.16); }
-    .button-light { color: var(--ink); background: white; }
-    .button-light:hover { color: white; background: var(--green); }
-    .button-outline { color: var(--green); background: transparent; border-color: rgba(21,62,45,.25); }
-    .button-outline:hover { color: white; border-color: var(--green); }
-    .arrow { font-size: 16px; line-height: 1; transition: transform .2s; }
-    .button:hover .arrow { transform: translateX(3px); }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050811">
+    <meta name="description" content="Browse MY SHOP products, explore collections, and send a direct enquiry.">
+    <title>MY SHOP | Storefront</title>
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
 
-    .hero { padding: 34px 0 62px; }
-    .hero-panel { min-height: 550px; display: grid; grid-template-columns: 1.02fr .98fr; overflow: hidden; position: relative; color: white; background: var(--green); border-radius: 7px; }
-    .hero-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(42px, 7vw, 92px); }
-    .hero-copy .eyebrow { color: var(--lime); }
-    .hero h1 { max-width: 590px; margin: 23px 0 18px; font-family: var(--serif); font-size: clamp(54px, 7.4vw, 94px); line-height: .98; font-weight: 500; letter-spacing: -.065em; }
-    .hero h1 em { color: var(--lime); font-weight: 500; }
-    .hero-lede { max-width: 420px; margin: 0; color: rgba(255,255,255,.72); font-size: 14px; line-height: 1.85; }
-    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 45px; color: rgba(255,255,255,.72); font-size: 10px; letter-spacing: .07em; }
-    .avatar-stack { display: flex; padding-left: 5px; }
-    .avatar-stack i { width: 25px; height: 25px; display: grid; place-items: center; margin-left: -5px; border: 2px solid var(--green); border-radius: 50%; background: #e6a790; color: #263b2e; font-size: 8px; font-style: normal; font-weight: 700; }
-    .avatar-stack i:nth-child(2) { background: #d1db92; }
-    .avatar-stack i:nth-child(3) { background: #a3bdd0; }
-    .hero-visual { min-height: 550px; position: relative; isolation: isolate; background: #7d8b5a; }
-    .hero-visual::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(21,62,45,.28), transparent 35%), linear-gradient(0deg, rgba(16,47,35,.28), transparent 45%); pointer-events: none; }
-    .hero-photo { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; }
-    .hero-stamp { width: 108px; height: 108px; position: absolute; z-index: 2; right: 28px; top: 28px; display: grid; place-items: center; padding: 14px; color: var(--green-dark); background: var(--lime); border-radius: 50%; text-align: center; font-size: 10px; font-weight: 700; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; transform: rotate(9deg); }
-    .hero-caption { position: absolute; z-index: 2; bottom: 27px; left: 28px; color: white; font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
-    .scroll-cue { display: flex; justify-content: center; margin-top: 27px; color: #777f72; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #050811;
+            color: #cbd5e1;
+            padding-bottom: 90px;
+        }
 
-    .ticker { overflow: hidden; color: var(--green); background: var(--lime); }
-    .ticker-track { min-height: 54px; display: flex; align-items: center; justify-content: space-around; gap: 34px; width: max(100%, 760px); margin: auto; font-family: var(--serif); font-size: 16px; font-style: italic; }
-    .ticker-track span { display: inline-flex; align-items: center; gap: 26px; white-space: nowrap; }
-    .ticker-track b { font-family: var(--sans); font-size: 11px; font-style: normal; }
+        .heading-font {
+            font-family: 'Outfit', sans-serif;
+        }
 
-    .section { padding: 96px 0; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
-    .section-head h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(38px, 5vw, 58px); line-height: 1.02; font-weight: 500; letter-spacing: -.055em; }
-    .section-head p { max-width: 370px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-    .section-head .eyebrow { color: #87994b; }
+        /* Premium glass-effect cards */
+        .premium-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
 
-    .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .category-card { min-height: 330px; display: flex; flex-direction: column; justify-content: end; position: relative; overflow: hidden; isolation: isolate; padding: 24px; color: white; border-radius: 5px; background: var(--green); cursor: pointer; text-align: left; }
-    .category-card::before { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--category-image) center / cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-    .category-card::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(12,30,21,.84), rgba(12,30,21,.06) 78%); }
-    .category-card:hover::before { transform: scale(1.06); }
-    .category-card .category-index { align-self: flex-start; margin-bottom: auto; color: rgba(255,255,255,.86); font-size: 10px; font-weight: 700; letter-spacing: .15em; }
-    .category-card strong { font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: -.04em; }
-    .category-card span:last-child { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; color: rgba(255,255,255,.77); font-size: 11px; }
-    .category-card span:last-child b { font-size: 17px; font-weight: 400; transition: transform .2s; }
-    .category-card:hover span:last-child b { transform: translateX(4px); }
+        .premium-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(14, 165, 233, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.2);
+        }
 
-    .shop-section { padding-top: 32px; }
-    .shop-topline { display: flex; align-items: end; justify-content: space-between; gap: 22px; }
-    .shop-tools { display: flex; align-items: center; gap: 11px; }
-    .search-field { width: min(270px, 35vw); height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.55); }
-    .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
-    .search-field input::placeholder { color: #92988e; }
-    .filter-row { display: flex; align-items: center; gap: 9px; overflow-x: auto; padding: 2px 0 18px; scrollbar-width: none; }
-    .filter-row::-webkit-scrollbar { display: none; }
-    .filter-chip { min-height: 35px; flex: 0 0 auto; padding: 0 15px; color: #6f786e; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: 10px; font-weight: 600; cursor: pointer; transition: .2s; }
-    .filter-chip:hover, .filter-chip.active { color: white; border-color: var(--green); background: var(--green); }
-    .product-meta { display: flex; align-items: center; justify-content: space-between; padding: 5px 0 17px; color: #7c837a; font-size: 10px; }
-    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
-    .product-card { min-width: 0; position: relative; }
-    .product-image-wrap { aspect-ratio: 4 / 4.65; position: relative; overflow: hidden; background: #e8e7dd; border-radius: 4px; }
-    .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
-    .product-card:hover .product-image { transform: scale(1.045); }
-    .product-placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: #9aa18f; background: radial-gradient(circle at 35% 30%, #f8f7f0, #dce0d2 70%); font-family: var(--serif); font-size: 48px; }
-    .product-tag { position: absolute; top: 12px; left: 12px; padding: 7px 10px; color: var(--green); background: rgba(255,255,255,.9); border-radius: 2px; font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-    .quick-add { width: 38px; height: 38px; position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; color: var(--green); background: white; border: 0; border-radius: 50%; font-size: 20px; cursor: pointer; transition: color .2s, background .2s, transform .2s; }
-    .quick-add:hover { color: white; background: var(--green); transform: rotate(45deg); }
-    .product-info { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 13px 2px 0; }
-    .product-info h3 { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.3; }
-    .product-category { margin: 5px 0 0; color: #81877e; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
-    .product-price { flex: 0 0 auto; margin-top: 2px; color: var(--green); font-size: 12px; font-weight: 700; }
-    .empty-state { grid-column: 1 / -1; padding: 70px 24px; border: 1px dashed rgba(28,43,33,.2); text-align: center; }
-    .empty-state .empty-icon { width: 52px; height: 52px; display: grid; place-items: center; margin: 0 auto 17px; color: var(--green); background: #e4e8d8; border-radius: 50%; font-family: var(--serif); font-size: 25px; }
-    .empty-state h3 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 500; }
-    .empty-state p { max-width: 360px; margin: 10px auto 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+        /* Banner slider */
+        .slider-wrapper {
+            width: 100%;
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.75rem;
+            background: #0b132b;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
 
-    .campaigns { padding: 0 0 88px; }
-    .campaign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .campaign-card { min-height: 240px; position: relative; overflow: hidden; background: #dfe1d6; }
-    .campaign-card img, .campaign-card video { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
-    .campaign-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,rgba(12,30,21,.54),transparent 72%); pointer-events: none; }
-    .campaign-label { position: absolute; z-index: 1; bottom: 20px; left: 22px; color: white; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
 
-    .story { padding: 0 0 96px; }
-    .story-panel { min-height: 370px; display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; background: #e8e8dd; }
-    .story-image { min-height: 370px; background: #c9d0b7 url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85") center / cover; }
-    .story-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(34px, 6vw, 80px); }
-    .story-copy .eyebrow { color: #87994b; }
-    .story-copy h2 { max-width: 480px; margin: 16px 0 14px; font-family: var(--serif); font-size: clamp(38px, 5vw, 58px); font-weight: 500; line-height: 1.05; letter-spacing: -.055em; }
-    .story-copy p { max-width: 430px; margin: 0 0 24px; color: #677067; font-size: 13px; line-height: 1.9; }
+        .slide.active {
+            opacity: 1;
+        }
 
-    .values { padding: 0 0 96px; }
-    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .value-card { padding: 27px 28px; border-right: 1px solid var(--line); }
-    .value-card:last-child { border-right: 0; }
-    .value-mark { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 19px; color: var(--green); background: #e7ebd8; border-radius: 50%; font-size: 15px; }
-    .value-card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 21px; font-weight: 500; }
-    .value-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+        .slide img, .slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    .footer { padding: 54px 0 22px; color: rgba(255,255,255,.76); background: var(--green-dark); }
-    .footer-main { display: flex; align-items: start; justify-content: space-between; gap: 35px; padding-bottom: 48px; }
-    .footer-brand .brand { color: white; }
-    .footer-brand p { max-width: 285px; margin: 16px 0 0; color: rgba(255,255,255,.56); font-size: 11px; line-height: 1.8; }
-    .footer-links { display: flex; gap: clamp(38px, 7vw, 100px); }
-    .footer-column h4 { margin: 0 0 15px; color: white; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
-    .footer-column a, .footer-column button { display: block; margin: 10px 0; padding: 0; color: rgba(255,255,255,.6); border: 0; background: none; font-size: 11px; cursor: pointer; }
-    .footer-column a:hover, .footer-column button:hover { color: var(--lime); }
-    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.48); font-size: 9px; letter-spacing: .04em; }
+        /* Fixed bottom navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 460px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 1000;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
 
-    .modal { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(10,22,15,.68); backdrop-filter: blur(8px); }
-    .modal-panel { width: min(490px, 100%); max-height: min(90vh, 900px); overflow: auto; padding: 30px; background: var(--paper); box-shadow: var(--shadow); }
-    .modal-panel.wide { width: min(880px, 100%); }
-    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: 15px; margin-bottom: 23px; }
-    .modal-head h2 { margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: -.04em; }
-    .modal-head p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
-    .modal-close { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 20px; cursor: pointer; }
-    .form-stack { display: grid; gap: 13px; }
-    .field { display: grid; gap: 7px; color: #697268; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .field input, .field textarea, .field select { width: 100%; min-height: 46px; padding: 12px 13px; color: var(--ink); border: 1px solid var(--line); border-radius: 3px; outline: 0; background: white; font-size: 12px; text-transform: none; transition: border-color .2s, box-shadow .2s; }
-    .field textarea { min-height: 95px; resize: vertical; }
-    .field input:focus, .field textarea:focus, .field select:focus { border-color: #62814c; box-shadow: 0 0 0 3px rgba(98,129,76,.12); }
-    .file-note { color: #7b8278; font-size: 10px; line-height: 1.6; }
-    .modal .button { width: 100%; }
-    .selected-item { margin: 0 0 17px; padding: 11px 13px; background: #e8ebdf; color: var(--green); font-family: var(--serif); font-size: 16px; }
-    .admin-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .admin-box { padding: 18px; background: white; border: 1px solid var(--line); }
-    .admin-box.full { grid-column: 1 / -1; }
-    .admin-box h3 { margin: 0 0 15px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
-    .admin-list { display: grid; gap: 8px; max-height: 255px; overflow: auto; }
-    .admin-row { display: flex; align-items: start; justify-content: space-between; gap: 14px; padding: 10px; background: #f4f4ee; font-size: 10px; }
-    .admin-row strong { display: block; margin-bottom: 4px; font-size: 11px; }
-    .admin-row span { color: var(--muted); line-height: 1.6; }
-    .delete-button { flex: 0 0 auto; padding: 5px 8px; color: #a13c34; border: 1px solid rgba(161,60,52,.22); background: transparent; font-size: 9px; cursor: pointer; }
-    .toast { position: fixed; z-index: 80; right: 24px; bottom: 24px; max-width: min(420px, calc(100% - 40px)); padding: 14px 18px; color: white; background: var(--green-dark); box-shadow: var(--shadow); font-size: 12px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .loading { color: var(--muted); font-size: 12px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .nav-item {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            color: #64748b;
+            text-align: center;
+            font-size: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
 
-    @media (max-width: 900px) {
-      .wrap { width: min(100% - 42px, 740px); }
-      .hero-panel { min-height: 480px; }
-      .hero-visual { min-height: 480px; }
-      .hero-copy { padding: 46px; }
-      .hero h1 { font-size: clamp(52px, 9vw, 76px); }
-      .category-grid { grid-template-columns: repeat(2, 1fr); }
-      .category-card { min-height: 290px; }
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 15px; }
-    }
-    @media (max-width: 640px) {
-      .wrap { width: calc(100% - 36px); }
-      .announcement { min-height: 32px; font-size: 8px; letter-spacing: .1em; }
-      .header-inner { height: 66px; gap: 12px; }
-      .brand { font-size: 13px; }
-      .brand-mark { width: 31px; height: 31px; }
-      .main-nav { position: absolute; top: 65px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 16px; background: var(--paper); border-bottom: 1px solid var(--line); }
-      .main-nav.open { display: flex; flex-direction: column; }
-      .main-nav a { padding: 13px 4px; border-bottom: 1px solid rgba(28,43,33,.08); }
-      .header-actions { gap: 8px; }
-      .header-actions .button { min-height: 40px; padding: 0 13px; font-size: 10px; }
-      .search-toggle, .menu-toggle { width: 38px; height: 38px; }
-      .menu-toggle { display: grid; }
-      .hero { padding: 16px 0 38px; }
-      .hero-panel { grid-template-columns: 1fr; min-height: 0; border-radius: 4px; }
-      .hero-copy { min-height: 380px; padding: 35px 27px 31px; }
-      .hero h1 { max-width: 390px; margin: 18px 0 15px; font-size: clamp(54px, 15vw, 76px); }
-      .hero-lede { max-width: 360px; font-size: 12px; }
-      .hero-actions { margin-top: 22px; }
-      .hero-note { margin-top: 28px; font-size: 9px; }
-      .hero-visual { min-height: 330px; }
-      .hero-stamp { width: 83px; height: 83px; top: 17px; right: 17px; font-size: 8px; }
-      .hero-caption { left: 18px; bottom: 17px; font-size: 8px; }
-      .scroll-cue { margin-top: 17px; font-size: 8px; }
-      .ticker-track { min-height: 46px; gap: 23px; font-size: 14px; }
-      .ticker-track span { gap: 20px; }
-      .section { padding: 66px 0; }
-      .section-head { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 23px; }
-      .section-head h2 { font-size: 43px; }
-      .section-head p { font-size: 11px; }
-      .category-grid { gap: 10px; }
-      .category-card { min-height: 235px; padding: 16px; }
-      .category-card strong { font-size: 24px; }
-      .category-card span:last-child { font-size: 9px; }
-      .shop-section { padding-top: 14px; }
-      .shop-topline { align-items: start; flex-direction: column; gap: 16px; }
-      .shop-tools { width: 100%; }
-      .search-field { width: 100%; }
-      .filter-row { margin-right: -18px; padding-bottom: 14px; }
-      .product-grid { gap: 21px 10px; }
-      .product-image-wrap { aspect-ratio: 4 / 4.8; }
-      .product-info { flex-direction: column; gap: 5px; padding-top: 9px; }
-      .product-info h3 { font-size: 15px; }
-      .product-price { font-size: 11px; }
-      .product-tag { top: 8px; left: 8px; padding: 6px 7px; font-size: 7px; }
-      .quick-add { width: 34px; height: 34px; right: 8px; bottom: 8px; }
-      .campaigns { padding-bottom: 65px; }
-      .campaign-grid { grid-template-columns: 1fr; gap: 10px; }
-      .campaign-card { min-height: 210px; }
-      .story { padding-bottom: 65px; }
-      .story-panel { grid-template-columns: 1fr; }
-      .story-image { min-height: 230px; }
-      .story-copy { padding: 30px 25px 34px; }
-      .story-copy h2 { font-size: 42px; }
-      .story-copy p { font-size: 12px; }
-      .values { padding-bottom: 66px; }
-      .values-grid { grid-template-columns: 1fr; }
-      .value-card { display: grid; grid-template-columns: 42px 1fr; column-gap: 13px; padding: 19px 4px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .value-card:last-child { border-bottom: 0; }
-      .value-mark { grid-row: span 2; margin: 0; }
-      .value-card h3 { font-size: 19px; }
-      .value-card p { font-size: 10px; }
-      .footer { padding-top: 42px; }
-      .footer-main { flex-direction: column; padding-bottom: 30px; }
-      .footer-links { width: 100%; justify-content: space-between; gap: 20px; }
-      .footer-bottom { flex-direction: column; gap: 8px; }
-      .modal { padding: 10px; }
-      .modal-panel { padding: 22px 18px; }
-      .modal-panel.wide { padding: 22px 15px; }
-      .admin-layout { grid-template-columns: 1fr; gap: 12px; }
-      .admin-box.full { grid-column: auto; }
-      .modal-head h2 { font-size: 26px; }
-      .toast { right: 12px; bottom: 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+        .nav-item:hover, .nav-item.active {
+            color: #0ea5e9;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        /* Toast notification */
+        #toast {
+            visibility: hidden;
+            min-width: 260px;
+            background-color: #0f172a;
+            color: #0ea5e9;
+            text-align: center;
+            border-radius: 12px;
+            padding: 14px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 120px;
+            transform: translateX(-50%);
+            font-weight: 600;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.4s, fadeout 0.4s 2.6s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 100px; opacity: 0;}
+            to {bottom: 120px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 120px; opacity: 1;}
+            to {bottom: 100px; opacity: 0;}
+        }
+    </style>
 </head>
-<body>
-  <div class="announcement">A little something for your everyday <span>— thoughtfully picked, always.</span></div>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="MY SHOP home"><span class="brand-mark">M</span><span>MY SHOP</span></a>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#collections">Collections</a>
-        <a href="#shop">Shop all</a>
-        <a href="#our-story">Our point of view</a>
-      </nav>
-      <div class="header-actions">
-        <button class="search-toggle" id="search-toggle" type="button" aria-label="Search products" title="Search products"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-        <a class="button" href="#shop">Explore the edit <span class="arrow" aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-      </div>
-    </div>
-  </header>
+<body id="top" class="antialiased">
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-panel">
-        <div class="hero-copy">
-          <span class="eyebrow">The better everyday edit</span>
-          <h1>Good things.<br><em>Better days.</em></h1>
-          <p class="hero-lede">A considered collection for the way you work, move, and make the most of ordinary days. Find a little more joy in the things you use.</p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#shop">Shop the collection <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="#our-story">Our point of view</a>
-          </div>
-          <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>M</i><i>Y</i><i>+</i></span><span>Small finds. A more thoughtful everyday.</span></div>
+    <header class="bg-[#050811]/90 backdrop-blur-md p-4 flex justify-between items-center sticky top-0 z-50 border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 bg-gradient-to-tr from-cyan-600 to-blue-500 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                <span class="text-white font-extrabold text-sm tracking-widest heading-font">MY</span>
+            </div>
+            <h1 class="heading-font text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">MY SHOP</h1>
         </div>
-        <div class="hero-visual">
-          <img class="hero-photo" src="/images/editorial-hero.jpg" alt="A curated still life of considered everyday essentials" fetchpriority="high">
-          <span class="hero-stamp">The everyday<br>edit · No. 01</span>
-          <span class="hero-caption">Made for the moments in between</span>
+        <div class="flex items-center gap-5">
+            <button aria-label="Focus product search" onclick="document.getElementById('searchInput').focus()" class="text-gray-400 hover:text-cyan-500"><i class="fas fa-search text-lg"></i></button>
         </div>
-      </div>
-      <div class="scroll-cue">Scroll to find your everyday favorite &nbsp; ↓</div>
-    </section>
+    </header>
 
-    <div class="ticker" aria-label="Thoughtful finds for everyday life">
-      <div class="ticker-track"><span>Find your everyday favorite <b>✳</b></span><span>Good design, good energy <b>✳</b></span><span>Make room for little joys <b>✳</b></span></div>
+    <div class="px-4 py-4 bg-transparent max-w-lg mx-auto">
+        <div class="relative flex items-center bg-[#0f172a] rounded-2xl px-4 py-3 border border-white/5 focus-within:border-cyan-500/50 transition">
+            <i class="fas fa-search text-gray-500 mr-3"></i>
+            <input type="text" id="searchInput" aria-label="Search products" oninput="searchNow()" placeholder="Search products..." class="bg-transparent w-full outline-none text-sm text-gray-200 placeholder-gray-600">
+        </div>
     </div>
 
-    <section class="section" id="collections">
-      <div class="wrap">
-        <div class="section-head">
-          <div><span class="eyebrow">A good place to start</span><h2>Find your kind<br>of good.</h2></div>
-          <p>From fresh pages to off-duty essentials, explore a collection made to bring a little more intention to every day.</p>
-        </div>
-        <div class="category-grid">
-          <button class="category-card" type="button" data-jump-category="stationery" style="--category-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=82')"><span class="category-index">01 / CREATE</span><strong>Paper &amp; pens</strong><span>For ideas in motion <b aria-hidden="true">↗</b></span></button>
-          <button class="category-card" type="button" data-jump-category="sports" style="--category-image:url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=82')"><span class="category-index">02 / MOVE</span><strong>Play &amp; movement</strong><span>Make space to move <b aria-hidden="true">↗</b></span></button>
-          <button class="category-card" type="button" data-jump-category="office" style="--category-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=82')"><span class="category-index">03 / FOCUS</span><strong>Workspace</strong><span>Better days at your desk <b aria-hidden="true">↗</b></span></button>
-          <button class="category-card" type="button" data-jump-category="other" style="--category-image:url('https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=82')"><span class="category-index">04 / LIVE</span><strong>Everyday finds</strong><span>Little upgrades, often <b aria-hidden="true">↗</b></span></button>
-        </div>
-      </div>
-    </section>
+    <main class="p-4 max-w-lg mx-auto">
+        <div class="slider-wrapper shadow-2xl shadow-black/60 border border-white/5 mb-8" id="slider"></div>
 
-    <section class="section shop-section" id="shop">
-      <div class="wrap">
-        <div class="section-head shop-topline">
-          <div><span class="eyebrow">The current collection</span><h2>Objects of affection.</h2></div>
-          <div class="shop-tools">
-            <label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Find something good..." aria-label="Search the collection"></label>
-          </div>
+        <div class="flex justify-between items-center mb-4 px-1">
+            <h2 class="heading-font text-xs font-bold tracking-wider text-gray-500 uppercase">Categories</h2>
         </div>
-        <div class="filter-row" id="filter-row" aria-label="Filter by category">
-          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">Everything</button>
-          <button type="button" class="filter-chip" data-filter="stationery" aria-pressed="false">Paper &amp; pens</button>
-          <button type="button" class="filter-chip" data-filter="sports" aria-pressed="false">Play &amp; movement</button>
-          <button type="button" class="filter-chip" data-filter="office" aria-pressed="false">Workspace</button>
-          <button type="button" class="filter-chip" data-filter="other" aria-pressed="false">Everyday finds</button>
+        <div id="categories" class="grid grid-cols-4 gap-3 mb-10">
+            <button type="button" aria-pressed="false" data-category="stationery" onclick="filterCategory('stationery', this)" class="text-center group cursor-pointer">
+                <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-cyan-600/20 group-hover:border-cyan-500/30 transition duration-300">
+                    <i class="fas fa-pen text-cyan-500 text-lg group-hover:text-cyan-400"></i>
+                </div>
+                <p class="text-[10px] font-medium text-gray-500">Stationery</p>
+            </button>
+            <button type="button" aria-pressed="false" data-category="sports" onclick="filterCategory('sports', this)" class="text-center group cursor-pointer">
+                <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-blue-600/20 group-hover:border-blue-500/30 transition duration-300">
+                    <i class="fas fa-football-ball text-blue-400 text-lg group-hover:text-blue-300"></i>
+                </div>
+                <p class="text-[10px] font-medium text-gray-500">Sports</p>
+            </button>
+            <button type="button" aria-pressed="false" data-category="office" onclick="filterCategory('office', this)" class="text-center group cursor-pointer">
+                <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-green-600/20 group-hover:border-green-500/30 transition duration-300">
+                    <i class="fas fa-laptop text-emerald-400 text-lg group-hover:text-emerald-300"></i>
+                </div>
+                <p class="text-[10px] font-medium text-gray-500">Office</p>
+            </button>
+            <button type="button" aria-pressed="false" data-category="other" onclick="filterCategory('other', this)" class="text-center group cursor-pointer">
+                <div class="bg-[#0f172a] border border-white/5 p-4 rounded-2xl shadow-sm mb-2 group-hover:bg-purple-600/20 group-hover:border-purple-500/30 transition duration-300">
+                    <i class="fas fa-vr-cardboard text-purple-400 text-lg group-hover:text-purple-300"></i>
+                </div>
+                <p class="text-[10px] font-medium text-gray-500">Other</p>
+            </button>
         </div>
-        <div class="product-meta"><span id="product-count" aria-live="polite">Discovering the collection…</span><span>Selected with intention</span></div>
-        <div class="product-grid" id="product-grid" aria-live="polite"></div>
-      </div>
-    </section>
 
-    <section class="campaigns" id="campaigns" hidden>
-      <div class="wrap"><div class="section-head"><div><span class="eyebrow">From the MY SHOP journal</span><h2>In the good company.</h2></div><p>A little inspiration from the things we're loving right now.</p></div><div class="campaign-grid" id="campaign-grid"></div></div>
-    </section>
-
-    <section class="story" id="our-story">
-      <div class="wrap story-panel">
-        <div class="story-image" role="img" aria-label="A light-filled, thoughtfully designed workspace"></div>
-        <div class="story-copy"><span class="eyebrow">A little more considered</span><h2>Useful can be beautiful. Beautiful can be everyday.</h2><p>We believe the small things shape the feel of a day. That's why our collection brings together practical pieces with a point of view—made to be reached for, enjoyed, and made part of your routine.</p><a class="button" href="#shop">Find your next favorite <span class="arrow" aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-
-    <section class="values" aria-label="What matters to us">
-      <div class="wrap values-grid">
-        <article class="value-card"><span class="value-mark" aria-hidden="true">✳</span><h3>Chosen with care</h3><p>Every find earns its place through thoughtful design, everyday usefulness, and a little bit of delight.</p></article>
-        <article class="value-card"><span class="value-mark" aria-hidden="true">↗</span><h3>Made for real life</h3><p>Good-looking things should work hard, feel great, and fit naturally into the days you already have.</p></article>
-        <article class="value-card"><span class="value-mark" aria-hidden="true">♡</span><h3>Here for the details</h3><p>From the first look to the moment it becomes yours, we want every part of the experience to feel considered.</p></article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-main">
-        <div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">M</span><span>MY SHOP</span></a><p>Good things for every day. A thoughtful little corner for the objects that make life feel more like yours.</p></div>
-        <div class="footer-links">
-          <div class="footer-column"><h4>Explore</h4><a href="#collections">Collections</a><a href="#shop">Shop all</a><a href="#our-story">Our story</a></div>
-          <div class="footer-column"><h4>Here to help</h4><a href="#shop">Product enquiries</a><button type="button" id="admin-open">Store admin</button></div>
+        <div id="products" class="flex justify-between items-center mb-6 px-1">
+            <h2 class="heading-font text-xs font-bold tracking-wider text-gray-500 uppercase">Products</h2>
+            <span id="pCount" class="text-xs text-gray-600">0 products</span>
         </div>
-      </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> MY SHOP. Good things, thoughtfully found.</span><span>Made for the moments in between.</span></div>
+        <div id="product-list" class="grid grid-cols-2 gap-4"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#top" class="nav-item active">
+            <i class="fas fa-home"></i><span>Home</span>
+        </a>
+        <a href="#categories" class="nav-item">
+            <i class="fas fa-th-large"></i><span>Categories</span>
+        </a>
+        <a href="#products" class="nav-item">
+            <i class="fas fa-box-open"></i><span>Products</span>
+        </a>
+        <button type="button" onclick="checkAdmin()" class="nav-item" aria-label="Open admin studio">
+            <i class="fas fa-user-shield" aria-hidden="true"></i><span>Admin</span>
+        </button>
+    </nav>
+
+    <div id="toast" role="status" aria-live="polite">Done successfully!</div>
+
+    <div id="order-modal" class="fixed inset-0 bg-black/80 z-[2000] hidden items-center justify-center p-4 backdrop-blur-lg" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" aria-hidden="true">
+        <div class="bg-[#0f172a] border border-white/5 w-full max-w-md rounded-[2.5rem] p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="order-modal-title" class="heading-font text-lg font-extrabold text-cyan-500">Order or enquire</h3>
+                <button type="button" onclick="closeOrderModal()" aria-label="Close enquiry dialog" class="text-2xl text-gray-500 hover:text-white transition">&times;</button>
+            </div>
+
+            <p id="modal-product-name" class="text-xs font-bold text-gray-300 mb-4"></p>
+
+            <input type="text" id="custName" maxlength="120" aria-label="Your name" autocomplete="name" placeholder="Your name" class="w-full bg-[#050811] border border-white/5 p-3.5 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-white">
+            <input type="tel" id="custPhone" maxlength="40" aria-label="Your phone number" autocomplete="tel" placeholder="Your phone number" class="w-full bg-[#050811] border border-white/5 p-3.5 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-white">
+            <textarea id="custMsg" maxlength="2000" aria-label="Message or special request" placeholder="Add a message or special request (optional)" class="w-full bg-[#050811] border border-white/5 p-3.5 mb-4 rounded-2xl text-sm focus:border-cyan-500 outline-none text-white h-24"></textarea>
+
+            <button type="button" onclick="sendOrderMessage()" class="w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-3.5 rounded-2xl text-sm font-extrabold hover:opacity-90 transition">Send enquiry</button>
+        </div>
     </div>
-  </footer>
 
-  <div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head"><div><h2 id="order-title">Make it yours.</h2><p>Leave your details and we'll be in touch about this find.</p></div><button class="modal-close" type="button" data-close-modal="order-modal" aria-label="Close">×</button></div>
-      <p class="selected-item" id="selected-item"></p>
-      <form id="order-form" class="form-stack">
-        <label class="field">Your name<input id="customer-name" name="name" autocomplete="name" maxlength="120" required placeholder="How should we address you?"></label>
-        <label class="field">Phone number<input id="customer-phone" name="phone" autocomplete="tel" maxlength="40" required placeholder="The best number to reach you"></label>
-        <label class="field">Anything else? <span class="sr-only">Optional</span><textarea id="customer-message" name="message" maxlength="2000" placeholder="Questions, details, or a note for us (optional)"></textarea></label>
-        <button class="button" type="submit">Send an enquiry <span class="arrow" aria-hidden="true">↗</span></button>
-      </form>
-    </div>
-  </div>
+    <div id="admin-modal" class="fixed inset-0 bg-black/90 z-[2000] hidden items-center justify-center p-4 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" aria-hidden="true">
+        <div class="bg-[#050811] border border-white/5 w-full max-w-md rounded-[2.5rem] p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center mb-8">
+                <h3 id="admin-modal-title" class="heading-font text-xl font-extrabold text-cyan-500">Admin studio</h3>
+                <button type="button" onclick="closeAdmin()" aria-label="Close admin studio" class="text-2xl text-gray-500 hover:text-white transition">&times;</button>
+            </div>
 
-  <div class="modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" hidden>
-    <div class="modal-panel wide">
-      <div class="modal-head"><div><h2 id="admin-title">Store studio.</h2><p id="admin-subtitle">Sign in to curate the collection and see customer enquiries.</p></div><button class="modal-close" type="button" data-close-modal="admin-modal" aria-label="Close">×</button></div>
-      <form id="admin-login" class="form-stack">
-        <label class="field">Admin password<input id="admin-password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
-        <button class="button" type="submit">Open store studio <span class="arrow" aria-hidden="true">↗</span></button>
-      </form>
-      <div id="admin-dashboard" hidden>
-        <div class="admin-layout">
-          <section class="admin-box">
-            <h3>Add a product</h3>
-            <form id="product-form" class="form-stack">
-              <label class="field">Product name<input name="name" maxlength="160" required placeholder="e.g. The Everyday Notebook"></label>
-              <label class="field">Price (BDT)<input name="price" type="number" min="0" step="0.01" required placeholder="0.00"></label>
-              <label class="field">Collection<select name="category"><option value="other">Everyday finds</option><option value="stationery">Paper &amp; pens</option><option value="sports">Play &amp; movement</option><option value="office">Workspace</option></select></label>
-              <label class="field">Product photo or video<input name="media" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" required></label>
-              <span class="file-note">JPG, PNG, GIF, WebP, AVIF or MP4/WebM video. Maximum file size: 3 MB.</span>
-              <button class="button" type="submit">Add to collection</button>
-            </form>
-          </section>
-          <section class="admin-box">
-            <h3>Add a collection image</h3>
-            <form id="banner-form" class="form-stack">
-              <label class="field">Photo or video<input name="media" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" required></label>
-              <span class="file-note">Your image appears in the journal section. Maximum file size: 3 MB.</span>
-              <button class="button" type="submit">Publish image</button>
-            </form>
-            <div class="admin-list" id="admin-banners" style="margin-top:15px"></div>
-          </section>
-          <section class="admin-box">
-            <h3>Products in the edit</h3>
-            <div class="admin-list" id="admin-products"></div>
-          </section>
-          <section class="admin-box">
-            <h3>Customer enquiries</h3>
-            <div class="admin-list" id="admin-messages"></div>
-          </section>
+            <div class="mb-8 bg-[#0f172a] p-5 rounded-3xl border border-white/5">
+                <p class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-3">Banner slides (image/video)</p>
+                <input type="file" id="bannerFile" aria-label="Choose banner image or video" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" class="text-xs text-gray-500 block w-full mb-3 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-600/10 file:text-cyan-400 hover:file:bg-cyan-500/20">
+                <p class="text-[10px] text-gray-600 mb-3">Supported images/videos · Up to 3 MB · Saved to the store media library</p>
+                <button type="button" onclick="uploadBanner()" class="w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-3 rounded-2xl text-xs font-bold hover:opacity-90 transition">Add banner</button>
+                <div id="admin-banner-list" class="mt-4 space-y-2"></div>
+            </div>
+
+            <div class="mb-8 bg-[#0f172a] p-5 rounded-3xl border border-white/5">
+                <p class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-3">Add a product (image/video)</p>
+                <input type="text" id="pName" maxlength="160" aria-label="Product name" autocomplete="off" placeholder="Product name" class="w-full bg-[#050811] border border-white/5 p-3 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-white">
+                <input type="number" id="pPrice" aria-label="Price in BDT" min="0" step="0.01" placeholder="Price (BDT)" class="w-full bg-[#050811] border border-white/5 p-3 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-white">
+                <select id="pCategory" aria-label="Product category" class="w-full bg-[#050811] border border-white/5 p-3 mb-3 rounded-2xl text-sm focus:border-cyan-500 outline-none text-gray-300">
+                    <option value="other">Choose a category: Other</option>
+                    <option value="stationery">Stationery</option>
+                    <option value="sports">Sports</option>
+                    <option value="office">Office</option>
+                </select>
+                <input type="file" id="pImage" aria-label="Choose product image or video" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,video/quicktime" class="text-xs text-gray-500 block w-full mb-4 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-600/10 file:text-emerald-400 hover:file:bg-emerald-500/20">
+                <p class="text-[10px] text-gray-600 mb-3">Supported images/videos · Up to 3 MB · Saved to the store media library</p>
+                <button type="button" onclick="saveProduct()" class="w-full bg-gradient-to-r from-emerald-600 to-green-600 text-white py-3.5 rounded-2xl text-sm font-bold hover:opacity-90 transition">Save product</button>
+            </div>
+
+            <p class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-3">Product list</p>
+            <div id="admin-product-list" class="space-y-2 mb-8"></div>
+
+            <p class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-3">Customer enquiries</p>
+            <div id="admin-message-list" class="space-y-2"></div>
         </div>
-        <div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="button button-outline" id="admin-logout" type="button">Sign out</button></div>
-      </div>
     </div>
-  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    'use strict';
-    const categories = {
-      stationery: 'Paper & pens',
-      sports: 'Play & movement',
-      office: 'Workspace',
-      other: 'Everyday finds'
-    };
-    const state = { products: [], banners: [], messages: [], activeCategory: 'all', selectedProductId: null, adminToken: null, toastTimer: null };
-    const $ = (selector, root = document) => root.querySelector(selector);
-    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-    function escapeHTML(value) {
-      return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-    }
-    async function api(path, options = {}) {
-      const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
-      if (state.adminToken) headers.Authorization = `Bearer ${state.adminToken}`;
-      const response = await fetch(path, { ...options, headers });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
-      return data;
-    }
-    function toast(message) {
-      const node = $('#toast');
-      node.textContent = message;
-      node.classList.add('show');
-      clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => node.classList.remove('show'), 3400);
-    }
-    function reportError(error) {
-      console.error(error);
-      toast(error.message || 'Something went wrong. Please try again.');
-    }
-    function showModal(id) {
-      const modal = document.getElementById(id);
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      const focusable = modal.querySelector('input, button, textarea, select');
-      if (focusable) setTimeout(() => focusable.focus(), 20);
-    }
-    function hideModal(id) {
-      document.getElementById(id).hidden = true;
-      if ($$('.modal:not([hidden])').length === 0) document.body.style.overflow = '';
-      if (id === 'order-modal') state.selectedProductId = null;
-    }
-    function formatPrice(value) {
-      const amount = Number(value);
-      return Number.isFinite(amount) ? `BDT ${amount.toLocaleString('en-BD', { maximumFractionDigits: 2 })}` : `BDT ${escapeHTML(value)}`;
-    }
-    function renderProducts() {
-      const query = $('#search-input').value.trim().toLocaleLowerCase();
-      const matching = state.products.filter(product => {
-        const category = product.category || 'other';
-        return (state.activeCategory === 'all' || category === state.activeCategory)
-          && String(product.name || '').toLocaleLowerCase().includes(query);
-      });
-      $('#product-count').textContent = `${matching.length} ${matching.length === 1 ? 'find' : 'finds'}${query ? ' match your search' : ' in the collection'}`;
-      if (matching.length === 0) {
-        const isEmpty = state.products.length === 0;
-        $('#product-grid').innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">${isEmpty ? '✳' : '⌕'}</span><h3>${isEmpty ? 'A fresh edit is taking shape.' : 'Nothing in this edit just yet.'}</h3><p>${isEmpty ? 'We are putting together a collection of thoughtful everyday finds. Check back soon for the first pieces.' : 'Try another search or choose a different collection to discover more.'}</p></div>`;
-        return;
-      }
-      $('#product-grid').innerHTML = matching.map((product, index) => {
-        const category = categories[product.category] || categories.other;
-        const mediaUrl = escapeHTML(product.img || '');
-        const media = product.type === 'video'
-          ? `<video class="product-image" src="${mediaUrl}" muted playsinline preload="metadata" aria-label="${escapeHTML(product.name)}"></video>`
-          : mediaUrl
-            ? `<img class="product-image" src="${mediaUrl}" alt="${escapeHTML(product.name)}" loading="lazy">`
-            : `<div class="product-placeholder" aria-hidden="true">${String(index + 1).padStart(2, '0')}</div>`;
-        return `<article class="product-card">
-          <div class="product-image-wrap">${media}<span class="product-tag">${escapeHTML(category)}</span><button type="button" class="quick-add" data-order="${escapeHTML(product.id)}" aria-label="Enquire about ${escapeHTML(product.name)}" title="Enquire about this find">+</button></div>
-          <div class="product-info"><div><h3>${escapeHTML(product.name)}</h3><p class="product-category">A MY SHOP find</p></div><span class="product-price">${formatPrice(product.price)}</span></div>
-        </article>`;
-      }).join('');
-    }
-    function renderCampaigns() {
-      const container = $('#campaign-grid');
-      if (!state.banners.length) {
-        $('#campaigns').hidden = true;
-        return;
-      }
-      $('#campaigns').hidden = false;
-      container.innerHTML = state.banners.map((item, index) => `<article class="campaign-card">
-        ${item.type === 'video' ? `<video src="${escapeHTML(item.url)}" muted playsinline loop autoplay aria-label="Collection video ${index + 1}"></video>` : `<img src="${escapeHTML(item.url)}" alt="A moment from the MY SHOP collection" loading="lazy">`}
-        <span class="campaign-label">A moment from the collection · ${String(index + 1).padStart(2, '0')}</span>
-      </article>`).join('');
-    }
-    async function loadStore() {
-      try {
-        const data = await api('/api/store');
-        state.products = Array.isArray(data.products) ? data.products : [];
-        state.banners = Array.isArray(data.banners) ? data.banners : [];
-        renderProducts();
-        renderCampaigns();
-      } catch (error) {
-        $('#product-count').textContent = 'The collection is taking a moment to load';
-        $('#product-grid').innerHTML = '<div class="empty-state"><span class="empty-icon" aria-hidden="true">↻</span><h3>We will be right back.</h3><p>We could not reach the collection just now. Please refresh the page in a moment.</p></div>';
-        console.error(error);
-      }
-    }
-    function openOrder(productId) {
-      const product = state.products.find(item => item.id === productId);
-      if (!product) return;
-      state.selectedProductId = product.id;
-      $('#selected-item').textContent = `${product.name} · ${formatPrice(product.price)}`;
-      $('#order-form').reset();
-      showModal('order-modal');
-    }
-    function readFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(new Error('We could not read that file. Please choose another.'));
-        reader.readAsDataURL(file);
-      });
-    }
-    function validateMedia(file) {
-      if (!file) throw new Error('Choose a photo or video to continue.');
-      if (file.size > 3 * 1024 * 1024) throw new Error('Files must be 3 MB or smaller.');
-      if (!/^(image\/(jpeg|png|gif|webp|avif)|video\/(mp4|webm|ogg|quicktime))$/.test(file.type)) throw new Error('That file type is not supported.');
-    }
-    async function refreshAdmin() {
-      const [messagesData] = await Promise.all([api('/api/admin/messages')]);
-      state.messages = Array.isArray(messagesData.messages) ? messagesData.messages : [];
-      $('#admin-products').innerHTML = state.products.length ? state.products.map(product => `<div class="admin-row"><div><strong>${escapeHTML(product.name)}</strong><span>${escapeHTML(categories[product.category] || categories.other)} · ${formatPrice(product.price)}</span></div><button class="delete-button" type="button" data-delete="products" data-id="${escapeHTML(product.id)}">Remove</button></div>`).join('') : '<p class="file-note">No products in the collection yet.</p>';
-      $('#admin-banners').innerHTML = state.banners.length ? state.banners.map((item, i) => `<div class="admin-row"><div><strong>Collection image ${i + 1}</strong><span>${item.type === 'video' ? 'Video' : 'Photo'}</span></div><button class="delete-button" type="button" data-delete="banners" data-id="${escapeHTML(item.id)}">Remove</button></div>`).join('') : '<p class="file-note">No collection images yet.</p>';
-      $('#admin-messages').innerHTML = state.messages.length ? state.messages.map(message => `<div class="admin-row"><div><strong>${escapeHTML(message.product || 'Product enquiry')}</strong><span>${escapeHTML(message.name)} · ${escapeHTML(message.phone)}<br>${escapeHTML(message.msg || 'No additional note')}<br>${escapeHTML(new Date(message.time).toLocaleString('en-BD'))}</span></div><button class="delete-button" type="button" data-delete="messages" data-id="${escapeHTML(message.id)}">Remove</button></div>`).join('') : '<p class="file-note">No customer enquiries yet.</p>';
-    }
-    function showAdminDashboard() {
-      $('#admin-login').hidden = true;
-      $('#admin-dashboard').hidden = false;
-      $('#admin-subtitle').textContent = 'Your collection, media, and customer enquiries—all in one place.';
-    }
-    function showAdminLogin() {
-      $('#admin-login').hidden = false;
-      $('#admin-dashboard').hidden = true;
-      $('#admin-subtitle').textContent = 'Sign in to curate the collection and see customer enquiries.';
-    }
-    async function deleteItem(kind, id) {
-      if (!window.confirm('Remove this item from your store?')) return;
-      try {
-        await api(`/api/admin/${kind}/${encodeURIComponent(id)}`, { method: 'DELETE' });
-        await loadStore();
-        await refreshAdmin();
-        toast('Removed from your store.');
-      } catch (error) { reportError(error); }
-    }
+    <script>
+        let products = [];
+        let banners = [];
+        let messages = [];
+        let adminToken = null;
+        let selectedProductId = null;
+        let activeCategory = null;
+        let lastFocusedElement = null;
 
-    $('#year').textContent = new Date().getFullYear();
-    $('#search-input').addEventListener('input', renderProducts);
-    $('#search-toggle').addEventListener('click', () => {
-      $('#search-input').focus();
-      $('#shop').scrollIntoView({ behavior: 'smooth' });
-    });
-    $('#menu-toggle').addEventListener('click', event => {
-      const open = $('#main-nav').classList.toggle('open');
-      event.currentTarget.setAttribute('aria-expanded', String(open));
-      event.currentTarget.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    });
-    $$('#main-nav a').forEach(link => link.addEventListener('click', () => {
-      $('#main-nav').classList.remove('open');
-      $('#menu-toggle').setAttribute('aria-expanded', 'false');
-    }));
-    $$('.category-card').forEach(button => button.addEventListener('click', () => {
-      const category = button.dataset.jumpCategory;
-      state.activeCategory = category;
-      $$('.filter-chip').forEach(chip => {
-        const active = chip.dataset.filter === category;
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
-      $('#shop').scrollIntoView({ behavior: 'smooth' });
-      renderProducts();
-    }));
-    $$('.filter-chip').forEach(button => button.addEventListener('click', () => {
-      state.activeCategory = button.dataset.filter;
-      $$('.filter-chip').forEach(chip => {
-        const active = chip === button;
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
-      renderProducts();
-    }));
-    $('#product-grid').addEventListener('click', event => {
-      const button = event.target.closest('[data-order]');
-      if (button) openOrder(button.dataset.order);
-    });
-    $('#order-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      const submit = event.currentTarget.querySelector('[type="submit"]');
-      submit.disabled = true;
-      try {
-        await api('/api/orders', { method: 'POST', body: JSON.stringify({
-          productId: state.selectedProductId,
-          name: $('#customer-name').value.trim(),
-          phone: $('#customer-phone').value.trim(),
-          message: $('#customer-message').value.trim()
-        }) });
-        hideModal('order-modal');
-        toast('Thanks — your enquiry is on its way.');
-      } catch (error) { reportError(error); }
-      finally { submit.disabled = false; }
-    });
-    $('#admin-open').addEventListener('click', async () => {
-      showModal('admin-modal');
-      if (state.adminToken) {
-        try { await refreshAdmin(); showAdminDashboard(); }
-        catch (error) { state.adminToken = null; showAdminLogin(); }
-      } else showAdminLogin();
-    });
-    $('#admin-login').addEventListener('submit', async event => {
-      event.preventDefault();
-      const submit = event.currentTarget.querySelector('[type="submit"]');
-      submit.disabled = true;
-      try {
-        const result = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('#admin-password').value }) });
-        state.adminToken = result.token;
-        await loadStore();
-        await refreshAdmin();
-        showAdminDashboard();
-      } catch (error) { reportError(error); }
-      finally { submit.disabled = false; }
-    });
-    $('#product-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const submit = form.querySelector('[type="submit"]');
-      const file = form.elements.media.files[0];
-      submit.disabled = true;
-      try {
-        validateMedia(file);
-        const media = await readFile(file);
-        await api('/api/admin/products', { method: 'POST', body: JSON.stringify({
-          name: form.elements.name.value.trim(),
-          price: form.elements.price.value.trim(),
-          category: form.elements.category.value,
-          media
-        }) });
-        form.reset();
-        await loadStore();
-        await refreshAdmin();
-        toast('Added to the collection.');
-      } catch (error) { reportError(error); }
-      finally { submit.disabled = false; }
-    });
-    $('#banner-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const submit = form.querySelector('[type="submit"]');
-      const file = form.elements.media.files[0];
-      submit.disabled = true;
-      try {
-        validateMedia(file);
-        const media = await readFile(file);
-        await api('/api/admin/banners', { method: 'POST', body: JSON.stringify({ media }) });
-        form.reset();
-        await loadStore();
-        await refreshAdmin();
-        toast('Your image is now in the journal.');
-      } catch (error) { reportError(error); }
-      finally { submit.disabled = false; }
-    });
-    $('#admin-products').addEventListener('click', event => {
-      const button = event.target.closest('[data-delete]');
-      if (button) deleteItem(button.dataset.delete, button.dataset.id);
-    });
-    $('#admin-banners').addEventListener('click', event => {
-      const button = event.target.closest('[data-delete]');
-      if (button) deleteItem(button.dataset.delete, button.dataset.id);
-    });
-    $('#admin-messages').addEventListener('click', event => {
-      const button = event.target.closest('[data-delete]');
-      if (button) deleteItem(button.dataset.delete, button.dataset.id);
-    });
-    $('#admin-logout').addEventListener('click', () => {
-      state.adminToken = null;
-      state.messages = [];
-      showAdminLogin();
-      $('#admin-login').reset();
-      hideModal('admin-modal');
-      toast('You have signed out.');
-    });
-    $$('.modal').forEach(modal => {
-      modal.addEventListener('click', event => { if (event.target === modal) hideModal(modal.id); });
-      $$('[data-close-modal]', modal).forEach(button => button.addEventListener('click', () => hideModal(modal.id)));
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') $$('.modal:not([hidden])').forEach(modal => hideModal(modal.id));
-    });
-    loadStore();
-  </script>
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+        }
+        async function api(path, options = {}) {
+            const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
+            if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
+            const response = await fetch(path, { ...options, headers });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+            return data;
+        }
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = 'show';
+            setTimeout(() => { toast.className = ''; }, 3000);
+        }
+        function reportError(error) {
+            console.error(error);
+            alert(error.message || 'Could not connect to the server.');
+        }
+        async function loadStore() {
+            try {
+                const data = await api('/api/store');
+                products = Array.isArray(data.products) ? data.products.filter(item => item && typeof item === 'object') : [];
+                banners = Array.isArray(data.banners) ? data.banners.filter(item => item && typeof item === 'object') : [];
+                renderAll();
+            } catch (error) {
+                document.getElementById('product-list').innerHTML = '<p class="col-span-2 text-center text-red-400 text-sm py-10">Could not load products. Please refresh the page.</p>';
+                reportError(error);
+            }
+        }
+        async function checkAdmin() {
+            const password = prompt('Enter the admin password:');
+            if (password === null) return;
+            try {
+                const result = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
+                adminToken = result.token;
+                lastFocusedElement = document.activeElement;
+                const adminModal = document.getElementById('admin-modal');
+                adminModal.style.display = 'flex';
+                adminModal.setAttribute('aria-hidden', 'false');
+                adminModal.querySelector('[aria-label="Close admin studio"]').focus();
+                await renderAdminView();
+            } catch (error) { reportError(error); }
+        }
+        function closeAdmin() {
+            const adminModal = document.getElementById('admin-modal');
+            adminModal.style.display = 'none';
+            adminModal.setAttribute('aria-hidden', 'true');
+            adminToken = null;
+            messages = [];
+            document.getElementById('admin-message-list').replaceChildren();
+            const restoreFocus = lastFocusedElement;
+            lastFocusedElement = null;
+            if (restoreFocus && typeof restoreFocus.focus === 'function') restoreFocus.focus();
+        }
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Could not read the file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+        function validateMedia(file) {
+            if (!file) throw new Error('Please select an image or video.');
+            if (file.size > 3 * 1024 * 1024) throw new Error('Maximum file size is 3 MB.');
+            if (!/^(image\/(jpeg|png|gif|webp|avif)|video\/(mp4|webm|ogg|quicktime))$/.test(file.type)) throw new Error('This file format is not supported.');
+        }
+        async function uploadBanner() {
+            const input = document.getElementById('bannerFile');
+            const file = input.files[0];
+            try {
+                validateMedia(file);
+                const media = await readFileAsDataURL(file);
+                await api('/api/admin/banners', { method: 'POST', body: JSON.stringify({ media }) });
+                input.value = '';
+                await loadStore();
+                await renderAdminView();
+                showToast('Banner saved successfully!');
+            } catch (error) { reportError(error); }
+        }
+        async function saveProduct() {
+            const nameInput = document.getElementById('pName');
+            const priceInput = document.getElementById('pPrice');
+            const fileInput = document.getElementById('pImage');
+            const name = nameInput.value.trim();
+            const price = priceInput.value.trim();
+            const category = document.getElementById('pCategory').value;
+            try {
+                if (!name || !price) throw new Error('Enter a product name and price.');
+                validateMedia(fileInput.files[0]);
+                const media = await readFileAsDataURL(fileInput.files[0]);
+                await api('/api/admin/products', { method: 'POST', body: JSON.stringify({ name, price, category, media }) });
+                nameInput.value = '';
+                priceInput.value = '';
+                document.getElementById('pCategory').value = 'other';
+                fileInput.value = '';
+                await loadStore();
+                await renderAdminView();
+                showToast('Product saved successfully!');
+            } catch (error) { reportError(error); }
+        }
+        function openOrderModal(productId) {
+            const product = products.find(item => item.id === productId);
+            if (!product) return;
+            selectedProductId = product.id;
+            lastFocusedElement = document.activeElement;
+            const orderModal = document.getElementById('order-modal');
+            orderModal.style.display = 'flex';
+            orderModal.setAttribute('aria-hidden', 'false');
+            document.getElementById('modal-product-name').innerText = `Product: ${product.name}`;
+            document.getElementById('custName').focus();
+        }
+        function closeOrderModal() {
+            const orderModal = document.getElementById('order-modal');
+            orderModal.style.display = 'none';
+            orderModal.setAttribute('aria-hidden', 'true');
+            selectedProductId = null;
+            const restoreFocus = lastFocusedElement;
+            lastFocusedElement = null;
+            if (restoreFocus && typeof restoreFocus.focus === 'function') restoreFocus.focus();
+        }
+        async function sendOrderMessage() {
+            const nameInput = document.getElementById('custName');
+            const phoneInput = document.getElementById('custPhone');
+            const msgInput = document.getElementById('custMsg');
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            if (!name || !phone || !selectedProductId) return alert('Please enter your name and phone number.');
+            try {
+                await api('/api/orders', { method: 'POST', body: JSON.stringify({ productId: selectedProductId, name, phone, message: msgInput.value.trim() }) });
+                nameInput.value = '';
+                phoneInput.value = '';
+                msgInput.value = '';
+                closeOrderModal();
+                showToast('Your enquiry has been submitted!');
+            } catch (error) { reportError(error); }
+        }
+        async function removeData(type, id) {
+            if (!confirm('Are you sure you want to delete this?')) return;
+            const endpoint = type === 'banner' ? 'banners' : type === 'product' ? 'products' : 'messages';
+            try {
+                const result = await api(`/api/admin/${endpoint}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                await loadStore();
+                await renderAdminView();
+                showToast(result.mediaCleanupWarning ? 'Record deleted, but its media file could not be removed.' : 'Deleted successfully.');
+            } catch (error) { reportError(error); }
+        }
+        function filterCategory(category, button) {
+            activeCategory = activeCategory === category ? null : category;
+            document.querySelectorAll('#categories button').forEach(item => {
+                item.classList.toggle('opacity-50', Boolean(activeCategory && item !== button));
+                item.setAttribute('aria-pressed', String(item.dataset.category === activeCategory));
+            });
+            searchNow();
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function searchNow() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            displayProducts(products.filter(product => String(product.name ?? '').toLowerCase().includes(query) && (!activeCategory || (product.category || 'other') === activeCategory)));
+        }
+        function renderAll() {
+            const slider = document.getElementById('slider');
+            if (banners.length === 0) {
+                slider.innerHTML = '<div class="slide active flex flex-col items-center justify-center text-gray-600 h-full w-full bg-[#080d19]"><i class="fas fa-images text-2xl mb-1"></i><span class="text-xs">Upload a banner</span></div>';
+            } else {
+                slider.innerHTML = banners.map((item, i) => `<div class="slide ${i === 0 ? 'active' : ''}">${item.type === 'video' ? `<video src="${escapeHTML(item.url)}" controls></video>` : `<img src="${escapeHTML(item.url)}" alt="Store banner">`}</div>`).join('');
+            }
+            startSlider();
+            searchNow();
+        }
+        function displayProducts(data) {
+            document.getElementById('pCount').innerText = `${data.length} products`;
+            if (data.length === 0) {
+                document.getElementById('product-list').innerHTML = '<div class="col-span-2 text-center py-12 text-gray-600"><i class="fas fa-box-open text-3xl mb-2"></i><p class="text-xs">No products yet</p></div>';
+                return;
+            }
+            document.getElementById('product-list').innerHTML = data.map(product => `
+                <div class="premium-card p-4">
+                    ${product.type === 'video' ? `<video src="${escapeHTML(product.img)}" class="w-full h-32 object-contain mb-3" controls></video>` : `<img src="${escapeHTML(product.img)}" alt="${escapeHTML(product.name)}" class="w-full h-32 object-contain mb-3">`}
+                    <h3 class="text-[11px] font-bold text-gray-300 h-8 overflow-hidden leading-tight">${escapeHTML(product.name)}</h3>
+                    <p class="text-cyan-500 font-extrabold text-sm mt-2">৳ ${escapeHTML(product.price)}</p>
+                    <button type="button" onclick="openOrderModal('${escapeHTML(product.id)}')" class="mt-4 w-full block text-center py-2.5 bg-cyan-600/10 hover:bg-cyan-600 text-cyan-400 hover:text-white transition-all duration-300 rounded-xl text-[10px] font-bold border border-cyan-500/20">Order / enquire</button>
+                </div>`).join('');
+        }
+        async function renderAdminView() {
+            document.getElementById('admin-banner-list').innerHTML = banners.length === 0 ? '<p class="text-[10px] text-gray-600">No banners yet</p>' : banners.map((item, i) => `<div class="flex justify-between items-center bg-[#050811] px-3 py-2 border border-white/5 rounded-xl"><span class="text-[10px] text-gray-400">Banner #${i + 1} (${item.type === 'video' ? 'Video' : 'Image'})</span><button type="button" onclick="removeData('banner','${escapeHTML(item.id)}')" class="text-red-500 text-xs font-bold">Delete</button></div>`).join('');
+            document.getElementById('admin-product-list').innerHTML = products.length === 0 ? '<p class="text-[10px] text-gray-600">No products yet</p>' : products.map(product => `<div class="flex justify-between items-center bg-[#050811] px-3 py-2 border border-white/5 rounded-xl"><span class="text-[10px] text-gray-400 truncate w-32">${escapeHTML(product.name)}</span><button type="button" onclick="removeData('product','${escapeHTML(product.id)}')" class="text-red-500 text-xs font-bold">Delete</button></div>`).join('');
+            const data = await api('/api/admin/messages');
+            messages = Array.isArray(data.messages) ? data.messages.filter(item => item && typeof item === 'object') : [];
+            document.getElementById('admin-message-list').innerHTML = messages.length === 0 ? '<p class="text-[10px] text-gray-600">No enquiries yet</p>' : messages.map(message => `<div class="bg-[#050811] p-3 border border-white/5 rounded-xl flex flex-col gap-1"><div class="flex justify-between items-start"><span class="text-[10px] font-bold text-cyan-500 truncate w-40">${escapeHTML(message.product)}</span><button type="button" onclick="removeData('message','${escapeHTML(message.id)}')" class="text-red-500 text-[10px] font-bold">Delete</button></div><p class="text-xs text-gray-400">Name: ${escapeHTML(message.name)} (${escapeHTML(message.phone)})</p><p class="text-[10px] text-gray-500">Message: ${escapeHTML(message.msg || 'No message')}</p><span class="text-[9px] text-gray-600 text-right">${escapeHTML(new Date(message.time).toLocaleString('en-US'))}</span></div>`).join('');
+        }
+        let slideInterval = null;
+        function startSlider() {
+            if (slideInterval) clearInterval(slideInterval);
+            const slides = document.querySelectorAll('#slider .slide');
+            if (slides.length < 2) return;
+            let index = 0;
+            slideInterval = setInterval(() => {
+                slides[index].classList.remove('active');
+                index = (index + 1) % slides.length;
+                slides[index].classList.add('active');
+            }, 4000);
+        }
+        window.addEventListener('keydown', event => {
+            const adminModal = document.getElementById('admin-modal');
+            const orderModal = document.getElementById('order-modal');
+            const activeModal = adminModal.style.display === 'flex' ? adminModal : orderModal.style.display === 'flex' ? orderModal : null;
+            if (event.key === 'Escape') {
+                if (activeModal === orderModal) closeOrderModal();
+                if (activeModal === adminModal) closeAdmin();
+                return;
+            }
+            if (event.key === 'Tab' && activeModal) {
+                const focusable = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])')]
+                    .filter(element => element.offsetParent !== null);
+                if (focusable.length === 0) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        window.addEventListener('DOMContentLoaded', loadStore);
+    </script>
 </body>
 </html>
